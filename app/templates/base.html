@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PhotoBook{% endblock %}</title>
+    <link rel="icon" type="image/jpeg" href="/static/images/categories/portrait.jpg">
+    <link rel="stylesheet" href="/static/css/style.css?v=20261127">
+<style>.auth-buttons[hidden], .profile-menu[hidden] { display: none !important; }</style>
+</head>
+<body>
+<header class="header">
+    <a href="/" class="logo">Photo<span>Book</span></a>
+    <nav class="navigation">
+        <a href="/">Главная</a>
+        <a href="/catalog">Каталог</a>
+        <a href="/about">О нас</a>
+        <a href="/#reviews">Отзывы</a>
+        <a href="/cart" class="cart-nav-link">
+            <span>Корзина</span>
+            <span class="cart-badge" id="headerCartBadge" hidden>0</span>
+        </a>
+    </nav>
+    <div class="header-account">
+        <div id="authButtons" class="auth-buttons">
+            <a href="/login" class="login-link">Войти</a>
+            <a href="/register" class="register-link">Регистрация</a>
+        </div>
+        <div id="profileMenu" class="profile-menu" hidden>
+            <button class="profile-avatar" id="profileButton" type="button">
+                <span id="avatarLetter">U</span>
+            </button>
+            <div class="profile-dropdown" id="profileDropdown">
+                <div class="dropdown-user">
+                    <strong id="headerUsername">Пользователь</strong>
+                    <small id="headerEmail"></small>
+                </div>
+                <a href="/profile">Мой аккаунт</a>
+                <a href="/cart">Корзина</a>
+                <a href="/my-bookings">Мои бронирования</a>
+                <a href="/admin" id="adminLink" hidden>Админ-панель</a>
+                <button type="button" id="logoutButton">Выйти из аккаунта</button>
+            </div>
+        </div>
+    </div>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+<footer class="footer">
+    <p>© 2026 PhotoBook. Все права защищены.</p>
+    <p>Сохраняем ваши самые важные моменты — студия и выездные съёмки.</p>
+</footer>
+<script>
+window.showToast = function (text) {
+    const el = document.getElementById("toastBanner");
+    if (!el) return;
+    el.textContent = text;
+    el.classList.add("visible");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => el.classList.remove("visible"), 2800);
+};
+
+window.refreshCartBadge = async function () {
+    const badge = document.getElementById("headerCartBadge");
+    const token = localStorage.getItem("access_token");
+    if (!badge || !token) {
+        if (badge) badge.hidden = true;
+        return;
+    }
+    try {
+        const res = await fetch("/cart/", { headers: { "Authorization": "Bearer " + token } });
+        if (!res.ok) { badge.hidden = true; return; }
+        const data = await res.json();
+        const count = Number(data.items_count || 0);
+        badge.textContent = String(count);
+        badge.hidden = count <= 0;
+    } catch (_) {
+        if (badge) badge.hidden = true;
+    }
+};
+
+window.addServiceToCart = async function (serviceId, quantity = 1, comment = "") {
+    const token = localStorage.getItem("access_token");
+    if (!token) {
+        window.showToast("Войдите в аккаунт, чтобы добавить пакет в корзину");
+        setTimeout(() => { window.location.href = "/login"; }, 700);
+        return false;
+    }
+    const res = await fetch("/cart/items", {
+        method: "POST",
+        headers: {
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ service_id: Number(serviceId), quantity: Number(quantity), comment: comment || "" })
+    });
+    if (res.ok) {
+        await window.refreshCartBadge();
+        window.showToast("Пакет добавлен в корзину ✓");
+        return true;
+    }
+    const err = await res.json().catch(() => ({}));
+    window.showToast(err.detail || "Не удалось добавить в корзину");
+    return false;
+};
+
+document.addEventListener("DOMContentLoaded", async function () {
+    const authButtons = document.getElementById("authButtons");
+    const profileMenu = document.getElementById("profileMenu");
+    const profileButton = document.getElementById("profileButton");
+    const profileDropdown = document.getElementById("profileDropdown");
+    const adminLink = document.getElementById("adminLink");
+    const token = localStorage.getItem("access_token");
+
+    function showGuest() {
+        authButtons.hidden = false;
+        profileMenu.hidden = true;
+        adminLink.hidden = true;
+    }
+
+    function showProfile(user) {
+        authButtons.hidden = true;
+        profileMenu.hidden = false;
+        document.getElementById("headerUsername").textContent = user.username;
+        document.getElementById("headerEmail").textContent = user.email;
+        document.getElementById("avatarLetter").textContent = user.username.charAt(0).toUpperCase();
+        adminLink.hidden = (user.role !== "admin");
+        window.refreshCartBadge();
+    }
+
+    if (token) {
+        try {
+            const response = await fetch("/auth/me", {
+                headers: { "Authorization": "Bearer " + token }
+            });
+            if (response.ok) {
+                showProfile(await response.json());
+            } else {
+                localStorage.removeItem("access_token");
+                showGuest();
+            }
+        } catch (e) {
+            showGuest();
+        }
+    } else {
+        showGuest();
+    }
+
+    profileButton.addEventListener("click", function (event) {
+        event.stopPropagation();
+        profileDropdown.classList.toggle("show");
+    });
+
+    document.addEventListener("click", function (event) {
+        if (!profileMenu.contains(event.target)) {
+            profileDropdown.classList.remove("show");
+        }
+    });
+
+    document.getElementById("logoutButton").addEventListener("click", function () {
+        localStorage.removeItem("access_token");
+        window.location.href = "/";
+    });
+});
+</script>
+</body>
+</html>

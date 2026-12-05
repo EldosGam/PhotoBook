@@ -1,0 +1,277 @@
+
+{% extends "base.html" %}
+
+{% block title %}Бронирование — PhotoBook{% endblock %}
+
+{% block content %}
+
+<style>
+.booking-section {
+    background: #f8f6f2;
+    padding: 55px 20px;
+    min-height: 85vh;
+}
+
+.booking-card {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 35px #00000010;
+}
+
+.booking-card h1 {
+    text-align: center;
+    color: #292522;
+}
+
+.booking-description {
+    text-align: center;
+    color: #888;
+    margin-bottom: 30px;
+}
+
+.booking-brand {
+    text-align: center;
+    color: #b88b50;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+    font-size: 13px;
+}
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.booking-form label {
+    font-weight: bold;
+    color: #292522;
+    margin-top: 8px;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+    outline: none;
+    border-color: #b88b50;
+}
+
+.booking-form button {
+    margin-top: 18px;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    background: #292522;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.booking-form button:hover {
+    background: #b88b50;
+}
+
+#result {
+    text-align: center;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+@media(max-width: 600px) {
+    .booking-card {
+        padding: 22px;
+    }
+}
+</style>
+
+<section class="booking-section">
+
+    <div class="booking-card">
+
+        <div class="booking-brand">
+            PHOTOBOOK — ВАША ИСТОРИЯ
+        </div>
+
+        <h1>Заявка на фотосессию</h1>
+
+        <p class="booking-description">
+            Заполните форму, и фотограф свяжется с вами
+            для обсуждения стоимости и деталей съёмки.
+        </p>
+
+        <form id="bookingForm" class="booking-form">
+
+            <label>Имя и фамилия</label>
+            <input type="text"
+                   id="full_name"
+                   placeholder="Введите имя и фамилию"
+                   minlength="2"
+                   maxlength="100"
+                   required>
+
+            <label>Номер телефона</label>
+            <input type="tel"
+                   id="phone"
+                   placeholder="+7 777 123 45 67"
+                   required>
+
+            <label>Город</label>
+            <input type="text"
+                   id="city"
+                   placeholder="Например, Кокшетау"
+                   required>
+
+            <label>Адрес съёмки</label>
+            <input type="text"
+                   id="address"
+                   placeholder="Укажите адрес"
+                   required>
+
+            <label>Категория фотосессии</label>
+
+            <select id="category_id" required>
+                <option value="">Выберите категорию</option>
+
+                {% for category in categories %}
+                <option value="{{ category.id }}">
+                    {{ category.name }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <label>Желаемая дата</label>
+            <input type="date"
+                   id="booking_date"
+                   required>
+
+            <label>Желаемое время</label>
+            <input type="time"
+                   id="booking_time"
+                   required>
+
+            <label>Комментарий</label>
+            <textarea id="comment"
+                      rows="4"
+                      placeholder="Ваши пожелания..."></textarea>
+
+            <button type="submit" id="submitButton">
+                Отправить заявку →
+            </button>
+
+        </form>
+
+        <p id="result"></p>
+
+    </div>
+
+</section>
+
+<script>
+const today = new Date();
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+document.getElementById("booking_date").min = localToday;
+
+document.getElementById("bookingForm").addEventListener(
+    "submit", async function(event) {
+
+    event.preventDefault();
+
+    const result = document.getElementById("result");
+    const button = document.getElementById("submitButton");
+
+    const token = localStorage.getItem("access_token");
+
+    if (!token) {
+        alert("Сначала войдите в аккаунт!");
+        window.location.href = "/login";
+        return;
+    }
+
+    const bookingData = {
+        category_id: Number(
+            document.getElementById("category_id").value
+        ),
+        full_name: document.getElementById("full_name").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        city: document.getElementById("city").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        booking_date:
+            document.getElementById("booking_date").value +
+            "T" +
+            document.getElementById("booking_time").value +
+            ":00",
+        comment: document.getElementById("comment").value.trim()
+    };
+
+    button.disabled = true;
+    button.textContent = "Отправка...";
+
+    result.textContent = "";
+
+    try {
+
+        const response = await fetch("/bookings/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            },
+            body: JSON.stringify(bookingData)
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+
+            result.style.color = "green";
+
+            result.textContent =
+                "Заявка успешно отправлена! Фотограф свяжется с вами.";
+
+            document.getElementById("bookingForm").reset();
+
+        } else {
+
+            result.style.color = "red";
+
+            result.textContent =
+                data.detail || "Не удалось отправить заявку.";
+
+        }
+
+    } catch (error) {
+
+        result.style.color = "red";
+        result.textContent = "Ошибка соединения с сервером.";
+
+        console.error(error);
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Отправить заявку →";
+
+    }
+
+});
+</script>
+
+{% endblock %}

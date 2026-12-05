@@ -1,0 +1,527 @@
+{% extends "base.html" %}
+
+{% block title %}Предложение руки и сердца — PhotoBook{% endblock %}
+
+{% block content %}
+
+<style>
+.proposal-page {
+    background: #f8f6f2;
+    color: #292522;
+    padding-bottom: 70px;
+}
+
+.proposal-hero {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.proposal-hero span {
+    color: #b88b50;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.proposal-hero h1 {
+    font-size: 42px;
+    margin: 18px 0;
+}
+
+.proposal-hero p {
+    color: #888;
+    font-size: 17px;
+}
+
+.proposal-container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Главный блок */
+.proposal-main {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 40px;
+    align-items: center;
+    background: white;
+    padding: 40px;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px #00000008;
+}
+
+.proposal-info h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.proposal-info p {
+    color: #777;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.proposal-photo img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px #00000015;
+}
+
+/* Информация о фотографе */
+.photographer {
+    margin-top: 30px;
+    padding: 25px;
+    background: #f8f3ec;
+    border-radius: 15px;
+    border-left: 4px solid #b88b50;
+}
+
+.photographer h3 {
+    margin-bottom: 12px;
+    color: #b88b50;
+}
+
+.photographer p {
+    margin: 7px 0;
+}
+
+/* Разделы */
+.proposal-section {
+    margin-top: 65px;
+}
+
+.proposal-section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.proposal-section-title span {
+    color: #b88b50;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.proposal-section-title h2 {
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.proposal-section-title p {
+    color: #888;
+}
+
+/* Как проходит */
+.proposal-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.proposal-step {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.proposal-step .number {
+    font-size: 35px;
+    color: #b88b50;
+    font-weight: bold;
+}
+
+.proposal-step h3 {
+    margin: 15px 0;
+}
+
+.proposal-step p {
+    color: #777;
+    line-height: 1.7;
+}
+
+/* Какие фотографии */
+.proposal-types {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.proposal-type {
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.proposal-type h3 {
+    color: #b88b50;
+    margin-bottom: 12px;
+}
+
+.proposal-type p {
+    color: #777;
+    line-height: 1.7;
+}
+
+/* Галерея */
+.proposal-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.proposal-gallery img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 16px;
+    transition: .3s;
+}
+
+.proposal-gallery img:hover {
+    transform: translateY(-5px);
+}
+
+/* Нижний блок */
+.proposal-note {
+    margin-top: 65px;
+    padding: 45px;
+    background: #292522;
+    color: white;
+    text-align: center;
+    border-radius: 20px;
+}
+
+.proposal-note h2 {
+    margin-bottom: 20px;
+}
+
+.proposal-note p {
+    color: #ddd;
+    line-height: 1.8;
+}
+
+/* Адаптация */
+@media(max-width: 850px) {
+    .proposal-main {
+        grid-template-columns: 1fr;
+    }
+
+    .proposal-photo img {
+        height: 350px;
+    }
+
+    .proposal-steps,
+    .proposal-types,
+    .proposal-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .proposal-hero h1 {
+        font-size: 30px;
+    }
+
+    .proposal-main {
+        padding: 22px;
+    }
+
+    .proposal-steps,
+    .proposal-types,
+    .proposal-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .proposal-gallery img {
+        height: 300px;
+    }
+
+    .proposal-note {
+        padding: 30px 20px;
+    }
+}
+</style>
+
+<div class="proposal-page">
+
+    <!-- Заголовок -->
+    <section class="proposal-hero">
+
+        <span>PHOTOBOOK COLLECTION</span>
+
+        <h1>Предложение руки и сердца</h1>
+
+        <p>
+            Один вопрос, одно мгновение и целая жизнь впереди.
+        </p>
+
+    </section>
+
+    <div class="proposal-container">
+
+        <!-- Главный блок -->
+        <section class="proposal-main">
+
+            <div class="proposal-info">
+
+                <h2>Момент, который невозможно повторить</h2>
+
+                <p>
+                    Предложение руки и сердца — это один из самых
+                    важных и эмоциональных моментов в жизни.
+                    Волнение, искренние эмоции, неожиданность
+                    и радость делают этот день особенным.
+                </p>
+
+                <p>
+                    Фотосессия помогает сохранить момент,
+                    когда вы задаёте самый важный вопрос
+                    и получаете ответ, который меняет вашу жизнь.
+                </p>
+
+                <p>
+                    Мы стараемся передать настоящие эмоции,
+                    не мешая происходящему, чтобы фотографии
+                    получились естественными и искренними.
+                </p>
+
+                <!-- Фотограф -->
+                <div class="photographer">
+
+                    <h3>📷 Фотограф</h3>
+
+                    <p><strong>Имя:</strong> Айдос Нурланов</p>
+
+                    <p><strong>Опыт:</strong> 7 лет фотографии</p>
+
+                    <p>
+                        Профессиональный фотограф из Астаны.
+                        Специализируется на портретной, семейной и свадебной фотографии.
+                    </p>
+
+                    <p>
+                        Работает с естественным светом, профессиональной камерой и уделяет
+                        особое внимание эмоциям, композиции и деталям. Помогает клиентам
+                        чувствовать себя уверенно перед камерой и получать красивые,
+                        качественные фотографии.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="proposal-photo">
+
+                <img
+                    src="/static/images/categories_proposal/proposal1.jpeg"
+                    alt="Предложение руки и сердца"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- Как проходит фотосессия -->
+        <section class="proposal-section">
+
+            <div class="proposal-section-title">
+
+                <span>ВАШ ОСОБЕННЫЙ ДЕНЬ</span>
+
+                <h2>Как проходит фотосессия?</h2>
+
+                <p>
+                    Всё организовано так, чтобы сохранить сюрприз
+                    и настоящие эмоции.
+                </p>
+
+            </div>
+
+            <div class="proposal-steps">
+
+                <div class="proposal-step">
+
+                    <div class="number">01</div>
+
+                    <h3>Подготовка</h3>
+
+                    <p>
+                        Вы заранее выбираете место,
+                        время и рассказываете фотографу
+                        о своих планах.
+                    </p>
+
+                </div>
+
+                <div class="proposal-step">
+
+                    <div class="number">02</div>
+
+                    <h3>Неожиданный момент</h3>
+
+                    <p>
+                        Фотограф незаметно находится рядом
+                        и снимает момент предложения,
+                        искренние эмоции и реакцию.
+                    </p>
+
+                </div>
+
+                <div class="proposal-step">
+
+                    <div class="number">03</div>
+
+                    <h3>Празднование</h3>
+
+                    <p>
+                        После ответа фотографируются объятия,
+                        поцелуи, кольцо и счастливые моменты
+                        уже вместе.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Виды фотографий -->
+        <section class="proposal-section">
+
+            <div class="proposal-section-title">
+
+                <span>СОХРАНИ ЭМОЦИИ</span>
+
+                <h2>Какие фотографии можно получить?</h2>
+
+                <p>
+                    Каждая фотография рассказывает
+                    отдельную часть вашей истории.
+                </p>
+
+            </div>
+
+            <div class="proposal-types">
+
+                <div class="proposal-type">
+
+                    <h3>💍 Сам момент</h3>
+
+                    <p>
+                        Момент, когда человек становится
+                        на колено, открывает коробочку
+                        с кольцом и задаёт главный вопрос.
+                    </p>
+
+                </div>
+
+                <div class="proposal-type">
+
+                    <h3>❤️ Реакция</h3>
+
+                    <p>
+                        Искреннее удивление, улыбки,
+                        слёзы счастья и эмоции,
+                        которые невозможно повторить.
+                    </p>
+
+                </div>
+
+                <div class="proposal-type">
+
+                    <h3>✨ После ответа</h3>
+
+                    <p>
+                        Объятия, поцелуи, кольцо на пальце,
+                        совместные портреты и счастливые кадры.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Галерея -->
+        <section class="proposal-section">
+
+            <div class="proposal-section-title">
+
+                <span>LOVE STORY</span>
+
+                <h2>Истории любви в фотографиях</h2>
+
+                <p>
+                    Вдохновение для вашего особенного момента.
+                </p>
+
+            </div>
+
+            <div class="proposal-gallery">
+
+                <img
+                    src="/static/images/categories_proposal/proposal2.jpeg"
+                    alt="Романтическое предложение"
+                >
+
+                <img
+                    src="/static/images/categories_proposal/proposal3.jpeg"
+                    alt="Счастливые эмоции"
+                >
+
+                <img
+                    src="/static/images/categories_proposal/proposal4.jpeg"
+                    alt="Момент с кольцом"
+                >
+
+                <img
+                    src="/static/images/categories_proposal/proposal5.jpeg"
+                    alt="Объятия после предложения"
+                >
+
+                <img
+                    src="/static/images/categories_proposal/proposal6.jpeg"
+                    alt="Романтическая фотография"
+                >
+
+                <img
+                    src="/static/images/categories_proposal/proposal7.jpeg"
+                    alt="Счастливая пара"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- Нижний блок -->
+        <section class="proposal-note">
+
+            <h2>История, которую вы будете помнить всегда</h2>
+
+            <p>
+                Через годы вы сможете снова посмотреть на фотографии
+                и вспомнить волнение, радость и тот самый момент,
+                когда началась новая глава вашей жизни.
+            </p>
+
+            <p>
+                PhotoBook — сохраняем моменты,
+                которые действительно важны.
+            </p>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}

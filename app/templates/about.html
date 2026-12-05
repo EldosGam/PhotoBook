@@ -1,0 +1,1076 @@
+{% extends "base.html" %}
+
+{% block title %}О нас — PhotoBook{% endblock %}
+
+{% block content %}
+<style>
+.about-editorial {
+    background: #f6f3ee;
+    padding: 48px 24px 84px;
+}
+
+.about-wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+/* 1. Clean Editorial Header */
+.about-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e3dbd0;
+    margin-bottom: 36px;
+}
+
+.about-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #8e612b;
+    margin-bottom: 8px;
+}
+
+.about-header h1 {
+    font-size: 38px;
+    line-height: 1.15;
+    color: #221d19;
+    margin: 0 0 8px;
+}
+
+.about-header p {
+    font-size: 15px;
+    color: #675e55;
+    margin: 0;
+    max-width: 680px;
+}
+
+.about-quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.about-quick-nav a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: #221d19;
+    background: #ffffff;
+    border: 1px solid #dfd6c9;
+    padding: 9px 16px;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+}
+
+.about-quick-nav a:hover {
+    background: #221d19;
+    color: #ffffff;
+    border-color: #221d19;
+}
+
+/* 2. Photographer Profile + Bio + Gear */
+.about-profile-grid {
+    display: grid;
+    grid-template-columns: 0.86fr 1.14fr;
+    gap: 32px;
+    align-items: stretch;
+    margin-bottom: 44px;
+}
+
+.portrait-frame {
+    position: relative;
+    background: #221d19;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 18px 42px rgba(34, 29, 25, 0.14);
+    display: flex;
+    flex-direction: column;
+    cursor: zoom-in;
+}
+
+.portrait-media-box {
+    position: relative;
+    flex: 1;
+    min-height: 440px;
+    overflow: hidden;
+}
+
+.portrait-media-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portrait-frame:hover .portrait-media-box img {
+    transform: scale(1.06);
+}
+
+.portrait-zoom-chip {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(20, 17, 15, 0.72);
+    color: #f3e8d8;
+    border: 1px solid rgba(243, 210, 162, 0.42);
+    backdrop-filter: blur(6px);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    pointer-events: none;
+    transition: all 0.2s ease;
+}
+
+.portrait-frame:hover .portrait-zoom-chip {
+    background: #b58245;
+    color: #ffffff;
+}
+
+.portrait-meta {
+    background: #221d19;
+    color: #ffffff;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.portrait-meta strong {
+    display: block;
+    font-size: 18px;
+    color: #f3d2a2;
+}
+
+.portrait-meta span {
+    font-size: 13px;
+    color: #dcd2c5;
+}
+
+.portrait-exp-tag {
+    background: rgba(243, 210, 162, 0.15);
+    border: 1px solid rgba(243, 210, 162, 0.38);
+    color: #f3d2a2 !important;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 12px !important;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.bio-card {
+    background: #ffffff;
+    border: 1px solid #e6dfd5;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 12px 32px rgba(34, 29, 25, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.bio-tag {
+    display: inline-block;
+    width: fit-content;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8e612b;
+    background: #faf3e8;
+    border: 1px solid #ead9be;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+
+.bio-card h2 {
+    font-size: 29px;
+    line-height: 1.22;
+    color: #221d19;
+    margin: 0 0 14px;
+}
+
+.bio-card p {
+    font-size: 15px;
+    line-height: 1.72;
+    color: #554d45;
+    margin: 0 0 12px;
+}
+
+.ig-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: #8e612b;
+    background: #faf3e8;
+    border: 1px solid #e4cfa9;
+    padding: 10px 18px;
+    border-radius: 999px;
+    margin-top: 6px;
+    transition: all 0.2s ease;
+}
+
+.ig-pill-btn:hover {
+    background: #b58245;
+    border-color: #b58245;
+    color: #ffffff;
+}
+
+.bio-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.bio-metric-box {
+    background: #221d19;
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 14px 16px;
+}
+
+.bio-metric-box strong {
+    display: block;
+    font-size: 21px;
+    color: #f3d2a2;
+    margin-bottom: 2px;
+}
+
+.bio-metric-box span {
+    font-size: 12px;
+    color: #dcd2c5;
+}
+
+.gear-box {
+    background: #faf7f2;
+    border: 1px solid #e7dfd3;
+    border-radius: 18px;
+    padding: 18px 20px;
+}
+
+.gear-box-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #8e612b;
+    margin-bottom: 10px;
+}
+
+.gear-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.gear-grid li {
+    font-size: 13px;
+    color: #3d362f;
+    line-height: 1.45;
+    padding-left: 14px;
+    position: relative;
+}
+
+.gear-grid li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #b58245;
+    font-weight: 900;
+}
+
+/* 3. "Что такое фото?" Section */
+.photo-meaning-section {
+    background: #ffffff;
+    border: 1px solid #e6dfd5;
+    border-radius: 26px;
+    padding: 36px;
+    margin-bottom: 44px;
+    box-shadow: 0 12px 32px rgba(34, 29, 25, 0.05);
+}
+
+.photo-meaning-top {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 32px;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.photo-meaning-top h2 {
+    font-size: 30px;
+    line-height: 1.22;
+    color: #221d19;
+    margin: 8px 0 12px;
+}
+
+.photo-meaning-top p {
+    font-size: 15px;
+    line-height: 1.72;
+    color: #554d45;
+    margin: 0 0 12px;
+}
+
+.quote-callout {
+    background: #faf7f2;
+    border-left: 4px solid #b58245;
+    border-radius: 0 18px 18px 0;
+    padding: 22px 24px;
+}
+
+.quote-callout p {
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.65;
+    color: #221d19;
+    margin: 0 0 10px;
+}
+
+.quote-callout span {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #8e612b;
+}
+
+.meaning-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.meaning-card {
+    background: #faf8f5;
+    border: 1px solid #ebe4da;
+    border-radius: 18px;
+    padding: 20px;
+}
+
+.meaning-num {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #8e612b;
+    margin-bottom: 6px;
+}
+
+.meaning-card h3 {
+    font-size: 17px;
+    color: #221d19;
+    margin: 0 0 7px;
+}
+
+.meaning-card p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #665d54;
+    margin: 0;
+}
+
+/* 4. Video Showreel */
+.showreel-card {
+    background: #221d19;
+    color: #ffffff;
+    border-radius: 26px;
+    padding: 34px;
+    margin-bottom: 44px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 32px;
+    align-items: center;
+    box-shadow: 0 20px 46px rgba(34, 29, 25, 0.16);
+}
+
+.showreel-stage {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #14110f;
+    aspect-ratio: 16 / 9;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.showreel-stage canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.showreel-hud {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: rgba(20, 17, 15, 0.76);
+    backdrop-filter: blur(6px);
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.showreel-play-btn {
+    border: none;
+    background: #b58245;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.showreel-play-btn:hover {
+    background: #cfa063;
+}
+
+.showreel-hud span {
+    font-size: 12px;
+    color: #f3e8d8;
+}
+
+.showreel-side .kicker {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #f3d2a2;
+    margin-bottom: 10px;
+}
+
+.showreel-side h2 {
+    font-size: 27px;
+    line-height: 1.24;
+    color: #ffffff;
+    margin: 0 0 12px;
+}
+
+.showreel-side p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #d6cdc2;
+    margin: 0 0 18px;
+}
+
+.scene-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.scene-pill-btn {
+    border: 1px solid rgba(243, 210, 162, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f3e8d8;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.scene-pill-btn.active,
+.scene-pill-btn:hover {
+    background: #b58245;
+    border-color: #b58245;
+    color: #ffffff;
+}
+
+/* 5. Shooting Process */
+.process-section {
+    background: #ffffff;
+    border: 1px solid #e6dfd5;
+    border-radius: 26px;
+    padding: 34px;
+    box-shadow: 0 12px 32px rgba(34, 29, 25, 0.05);
+}
+
+.process-head {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 28px;
+}
+
+.process-head h2 {
+    font-size: 26px;
+    color: #221d19;
+    margin: 0 0 8px;
+}
+
+.process-head p {
+    font-size: 14px;
+    color: #675e55;
+    margin: 0;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.process-step {
+    background: #faf8f5;
+    border: 1px solid #ebe4da;
+    border-radius: 18px;
+    padding: 20px;
+}
+
+.step-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #8e612b;
+    background: #faf3e8;
+    border: 1px solid #ead9be;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.process-step h3 {
+    font-size: 17px;
+    color: #221d19;
+    margin: 0 0 8px;
+}
+
+.process-step p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #665d54;
+    margin: 0;
+}
+
+.about-footer-cta {
+    margin-top: 36px;
+    text-align: center;
+}
+
+.about-footer-cta a {
+    display: inline-block;
+    text-decoration: none;
+    background: #221d19;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 15px 32px;
+    border-radius: 999px;
+    box-shadow: 0 12px 28px rgba(34, 29, 25, 0.14);
+    transition: all 0.25s ease;
+}
+
+.about-footer-cta a:hover {
+    background: #b58245;
+    transform: translateY(-2px);
+}
+
+/* Lightbox Modal for Photo Zoom */
+.zoom-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 12, 10, 0.88);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.zoom-modal.open {
+    display: flex;
+}
+
+.zoom-modal-box {
+    max-width: 900px;
+    width: 100%;
+    background: #221d19;
+    border: 1px solid rgba(243, 210, 162, 0.28);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+}
+
+.zoom-modal-stage {
+    max-height: 75vh;
+    overflow: hidden;
+    background: #14110f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.zoom-modal-stage img {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.25s ease;
+    cursor: zoom-in;
+}
+
+.zoom-modal-stage img.zoomed {
+    transform: scale(1.65);
+    cursor: zoom-out;
+}
+
+.zoom-modal-bar {
+    padding: 14px 20px;
+    background: #221d19;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.zoom-modal-bar span {
+    font-size: 13px;
+    color: #e6ddd2;
+}
+
+.zoom-modal-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.zoom-action-btn {
+    border: 1px solid rgba(243, 210, 162, 0.35);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.zoom-action-btn:hover {
+    background: #b58245;
+    border-color: #b58245;
+}
+
+@media (max-width: 980px) {
+    .about-profile-grid,
+    .photo-meaning-top,
+    .showreel-card {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .meaning-cards,
+    .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 620px) {
+    .bio-metrics,
+    .gear-grid,
+    .meaning-cards,
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+    .about-header h1 {
+        font-size: 30px;
+    }
+    .bio-card,
+    .photo-meaning-section,
+    .showreel-card,
+    .process-section {
+        padding: 22px 16px;
+    }
+}
+</style>
+
+<section class="about-editorial">
+    <div class="about-wrap">
+        <div class="about-header">
+            <div>
+                <span class="about-eyebrow">О НАС</span>
+                <h1>Фотограф, техника и бэкстейдж съёмок</h1>
+                <p>Знакомимся лично: кто стоит за камерой PhotoBook, на какую технику снимаем и как создаём ваши кадры.</p>
+            </div>
+            <div class="about-quick-nav">
+                <a href="#photographer">Фотограф</a>
+                <a href="#what-is-photo">Что такое фото</a>
+                <a href="#showreel">Видео</a>
+                <a href="#process">Съёмка</a>
+            </div>
+        </div>
+
+        <div class="about-profile-grid" id="photographer">
+            <div class="portrait-frame" id="portraitZoomCard" title="Нажмите, чтобы увеличить фото">
+                <div class="portrait-media-box">
+                    <img src="/static/images/portrait/darhan.jpeg" alt="Дархан Жагипаров — фотограф PhotoBook">
+                    <span class="portrait-zoom-chip">🔍 Увеличить</span>
+                </div>
+                <div class="portrait-meta">
+                    <div>
+                        <strong>Дархан Жагипаров</strong>
+                        <span>Основатель и ведущий фотограф PhotoBook</span>
+                    </div>
+                    <span class="portrait-exp-tag">Опыт 6+ лет</span>
+                </div>
+            </div>
+
+            <div class="bio-card">
+                <div>
+                    <span class="bio-tag">ФОТОГРАФ • INSTAGRAM: @M1DWAAAY</span>
+                    <h2>Дархан Жагипаров — фотограф, который сохраняет моменты</h2>
+                    <p>
+                        Привет! Меня зовут <strong>Дархан Жагипаров</strong>. Я фотограф, увлечённый искусством фотографии, визуальной эстетикой и передачей эмоций через кадр. Для меня фотография — это не просто изображение, а возможность сохранить важные моменты жизни, настроение и индивидуальность человека.
+                    </p>
+                    <p>
+                        Я специализируюсь на портретных, семейных, свадебных и индивидуальных фотосессиях. В своей работе уделяю внимание деталям, освещению, композиции и атмосфере, чтобы каждый снимок получился естественным, выразительным и уникальным.
+                    </p>
+                    <p>
+                        Моя цель — сделать съёмку комфортной для каждого клиента, помочь раскрыться перед камерой и создать фотографии, к которым захочется возвращаться снова и снова.
+                    </p>
+                    <a href="https://www.instagram.com/m1dwaaay/" target="_blank" rel="noopener noreferrer" class="ig-pill-btn">
+                        <span>📸 Instagram: @m1dwaaay →</span>
+                    </a>
+                </div>
+
+                <div class="bio-metrics">
+                    <div class="bio-metric-box">
+                        <strong>6+ лет</strong>
+                        <span>коммерческой практики</span>
+                    </div>
+                    <div class="bio-metric-box">
+                        <strong>450+</strong>
+                        <span>проведённых фотосессий</span>
+                    </div>
+                    <div class="bio-metric-box">
+                        <strong>24–48 ч</strong>
+                        <span>первые готовые кадры</span>
+                    </div>
+                </div>
+
+                <div class="gear-box">
+                    <div class="gear-box-title">📷 Мои инструменты и оборудование</div>
+                    <ul class="gear-grid">
+                        <li><strong>Камеры:</strong> Sony Alpha A7 IV &amp; Canon EOS R6 Mark II (полный кадр)</li>
+                        <li><strong>Портретная оптика:</strong> 85mm f/1.4 GM и 50mm f/1.2 для мягкого боке</li>
+                        <li><strong>Репортаж и динамика:</strong> 24–70mm f/2.8 и 70–200mm f/2.8</li>
+                        <li><strong>Студийный свет:</strong> импульсные моноблоки Godox + софтбоксы 120 см</li>
+                        <li><strong>Выездной свет:</strong> портативные видеосветы и отражатели для улицы</li>
+                        <li><strong>Обработка:</strong> Capture One Pro и Adobe Lightroom / Photoshop</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="photo-meaning-section" id="what-is-photo">
+            <div class="photo-meaning-top">
+                <div>
+                    <span class="bio-tag">ЧТО ТАКОЕ ФОТО</span>
+                    <h2>Что такое фото?</h2>
+                    <p>
+                        <strong>Фото</strong> — это остановленный миг жизни, в котором свет, взгляд, движение и эмоция складываются в единую историю. Хорошая фотография передаёт не только внешность, но и живое настроение момента.
+                    </p>
+                    <p>
+                        Со временем кадры становятся личным архивом памяти: они возвращают нас к тёплым встречам, важным событиям и людям, которые дороги.
+                    </p>
+                </div>
+
+                <div class="quote-callout">
+                    <p>«Фотография — это способ сказать „помню“ без лишних слов. Настоящий кадр остаётся живым спустя годы».</p>
+                    <span>Дархан Жагипаров • PhotoBook</span>
+                </div>
+            </div>
+
+            <div class="meaning-cards">
+                <div class="meaning-card">
+                    <span class="meaning-num">01 / СВЕТ</span>
+                    <h3>Характер освещения</h3>
+                    <p>Мягкий естественный свет или студийный акцент формируют объём и настроение кадра.</p>
+                </div>
+                <div class="meaning-card">
+                    <span class="meaning-num">02 / ЭМОЦИЯ</span>
+                    <h3>Настоящие чувства</h3>
+                    <p>Естественные улыбки, прикосновения и живые взгляды делают снимки искренними.</p>
+                </div>
+                <div class="meaning-card">
+                    <span class="meaning-num">03 / КОМПОЗИЦИЯ</span>
+                    <h3>Гармония кадра</h3>
+                    <p>Продуманная геометрия, ракурс и чистота фона помогают выделить главное.</p>
+                </div>
+                <div class="meaning-card">
+                    <span class="meaning-num">04 / ПАМЯТЬ</span>
+                    <h3>Ценность на годы</h3>
+                    <p>Качественная обработка сохраняет цвета и детали, чтобы фото радовало всю семью.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="showreel-card" id="showreel">
+            <div class="showreel-stage">
+                <canvas id="showreelCanvas" width="960" height="540"></canvas>
+                <div class="showreel-hud">
+                    <button type="button" class="showreel-play-btn" id="showreelToggleBtn">❚❚ Пауза</button>
+                    <span id="showreelSlideLabel">01 / 05 • Портретная съёмка на светлом фоне</span>
+                </div>
+            </div>
+
+            <div class="showreel-side">
+                <span class="kicker">ВИДЕО-ШОУРИЛ &amp; БЭКСТЕЙДЖ</span>
+                <h2>Посмотрите атмосферу наших съёмок в движении</h2>
+                <p>
+                    Плавный видео-обзор реальных серий PhotoBook: портреты, свадебные и семейные моменты, прогулки вдвоём и fashion-кадры. Выберите сцену:
+                </p>
+                <div class="scene-pills" id="showreelSceneTabs">
+                    <button type="button" class="scene-pill-btn active" data-idx="0">Портреты</button>
+                    <button type="button" class="scene-pill-btn" data-idx="1">Свадьбы и традиции</button>
+                    <button type="button" class="scene-pill-btn" data-idx="2">Семья и дети</button>
+                    <button type="button" class="scene-pill-btn" data-idx="3">Love Story</button>
+                    <button type="button" class="scene-pill-btn" data-idx="4">Fashion и стиль</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="process-section" id="process">
+            <div class="process-head">
+                <h2>Как проходит фотосъёмка шаг за шагом</h2>
+                <p>Спокойный и понятный процесс от идеи и подготовки до передачи готовых фотографий.</p>
+            </div>
+
+            <div class="process-grid">
+                <div class="process-step">
+                    <span class="step-badge">Шаг 1 • Подготовка</span>
+                    <h4>Заявка и обсуждение</h4>
+                    <p>Выбираете формат, дату, время и локацию, а Дархан уточняет детали, образы и ваши пожелания.</p>
+                </div>
+
+                <div class="process-step">
+                    <span class="step-badge">Шаг 2 • Настройка</span>
+                    <h4>Свет, фон и образы</h4>
+                    <p>Настраиваем свет, фон и референсы, чтобы подобрать удачный рисунок кадра и комфорт в кадре.</p>
+                </div>
+
+                <div class="process-step">
+                    <span class="step-badge">Шаг 3 • Съёмка</span>
+                    <h4>Живые и постановочные кадры</h4>
+                    <p>Сочетаем лёгкие подсказки по позированию и живые моменты без лишнего напряжения.</p>
+                </div>
+
+                <div class="process-step">
+                    <span class="step-badge">Шаг 4 • Результат</span>
+                    <h4>Отбор и обработка</h4>
+                    <p>Отбираем лучшие снимки, делаем аккуратную цветокоррекцию и ретушь и передаём готовые фото.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-footer-cta">
+            <a href="/catalog">Перейти в каталог фотосессий →</a>
+        </div>
+    </div>
+</section>
+
+<div class="zoom-modal" id="zoomModal" aria-hidden="true">
+    <div class="zoom-modal-box">
+        <div class="zoom-modal-stage">
+            <img id="zoomModalImg" src="" alt="Увеличенное фото">
+        </div>
+        <div class="zoom-modal-bar">
+            <span id="zoomModalCaption">Дархан Жагипаров — фотограф PhotoBook</span>
+            <div class="zoom-modal-btns">
+                <button type="button" class="zoom-action-btn" id="zoomToggleBtn">🔍 Увеличить 1.65×</button>
+                <button type="button" class="zoom-action-btn" id="zoomCloseBtn">✕ Закрыть</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    // Photo Zoom Modal
+    const portraitCard = document.getElementById("portraitZoomCard");
+    const portraitImg = portraitCard ? portraitCard.querySelector("img") : null;
+    const modal = document.getElementById("zoomModal");
+    const modalImg = document.getElementById("zoomModalImg");
+    const zoomBtn = document.getElementById("zoomToggleBtn");
+    const closeBtn = document.getElementById("zoomCloseBtn");
+
+    let zoomed = false;
+    function applyZoom(state) {
+        zoomed = state;
+        if (!modalImg || !zoomBtn) return;
+        modalImg.classList.toggle("zoomed", zoomed);
+        zoomBtn.textContent = zoomed ? "🔎 Обычный размер" : "🔍 Увеличить 1.65×";
+    }
+
+    if (portraitCard && portraitImg && modal && modalImg) {
+        portraitCard.addEventListener("click", function() {
+            modalImg.src = portraitImg.src;
+            applyZoom(false);
+            modal.classList.add("open");
+            modal.setAttribute("aria-hidden", "false");
+        });
+    }
+
+    function closeModal() {
+        if (!modal) return;
+        applyZoom(false);
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+    }
+
+    if (zoomBtn) zoomBtn.addEventListener("click", function() { applyZoom(!zoomed); });
+    if (modalImg) modalImg.addEventListener("click", function() { applyZoom(!zoomed); });
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+    if (modal) modal.addEventListener("click", function(e) { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", function(e) { if (e.key === "Escape") closeModal(); });
+
+    // Showreel Canvas Animation
+    const canvas = document.getElementById("showreelCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const labelEl = document.getElementById("showreelSlideLabel");
+    const toggleBtn = document.getElementById("showreelToggleBtn");
+    const tabBtns = document.querySelectorAll("#showreelSceneTabs .scene-pill-btn");
+
+    const scenes = [
+        { src: "/static/images/portrait/portrait2.jpeg", label: "01 / 05 • Портретная съёмка на светлом фоне", tag: "PORTRAIT • 85MM F/1.4", title: "Чистый свет и естественный портрет" },
+        { src: "/static/images/categories_wedding/wedding1.jpeg", label: "02 / 05 • Свадебные истории и Қыз ұзату", tag: "WEDDING & TRADITIONS", title: "Трогательные моменты вашего праздника" },
+        { src: "/static/images/categories_family/family1.jpeg", label: "03 / 05 • Тёплая семейная фотосессия", tag: "FAMILY STORY", title: "Искренние улыбки близких людей" },
+        { src: "/static/images/categories_date/data1.jpeg", label: "04 / 05 • Романтическая съёмка для двоих", tag: "LOVE STORY • GOLDEN HOUR", title: "Атмосферная прогулка на закате" },
+        { src: "/static/images/categories_model/model3.jpeg", label: "05 / 05 • Модельное портфолио и стиль", tag: "FASHION & EDITORIAL", title: "Выразительные ракурсы и студийный свет" }
+    ];
+
+    const images = scenes.map(s => {
+        const img = new Image();
+        img.src = s.src;
+        return img;
+    });
+
+    let currentIdx = 0;
+    let sceneProgress = 0;
+    let playing = true;
+    let lastTs = performance.now();
+    const SCENE_DURATION = 4600;
+
+    function syncTabs() {
+        tabBtns.forEach((btn, i) => btn.classList.toggle("active", i === currentIdx));
+        if (labelEl) labelEl.textContent = scenes[currentIdx].label;
+    }
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener("click", function() {
+            currentIdx = Number(this.dataset.idx) || 0;
+            sceneProgress = 0;
+            syncTabs();
+        });
+    });
+
+    if (toggleBtn) {
+        toggleBtn.addEventListener("click", function() {
+            playing = !playing;
+            this.textContent = playing ? "❚❚ Пауза" : "▶ Смотреть";
+            lastTs = performance.now();
+        });
+    }
+
+    function drawCover(img, zoom, panX, alpha) {
+        if (!img || !img.complete || !img.naturalWidth) return;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        const cw = canvas.width;
+        const ch = canvas.height;
+        const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight) * zoom;
+        const dw = img.naturalWidth * scale;
+        const dh = img.naturalHeight * scale;
+        const dx = (cw - dw) / 2 + panX;
+        const dy = (ch - dh) / 2;
+        ctx.drawImage(img, dx, dy, dw, dh);
+        ctx.restore();
+    }
+
+    function render(now) {
+        const dt = now - lastTs;
+        lastTs = now;
+        if (playing) {
+            sceneProgress += dt;
+            if (sceneProgress >= SCENE_DURATION) {
+                sceneProgress = 0;
+                currentIdx = (currentIdx + 1) % scenes.length;
+                syncTabs();
+            }
+        }
+
+        const t = Math.min(1, sceneProgress / SCENE_DURATION);
+        const nextIdx = (currentIdx + 1) % scenes.length;
+
+        ctx.fillStyle = "#14110f";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        drawCover(images[currentIdx], 1.03 + t * 0.08, -14 + t * 28, 1);
+        if (t > 0.82) {
+            drawCover(images[nextIdx], 1.03, -14, (t - 0.82) / 0.18);
+        }
+
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, "rgba(18, 15, 13, 0.35)");
+        grad.addColorStop(0.55, "rgba(18, 15, 13, 0.08)");
+        grad.addColorStop(1, "rgba(18, 15, 13, 0.82)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "rgba(20, 17, 15, 0.68)";
+        ctx.beginPath();
+        ctx.roundRect(24, 22, 220, 32, 16);
+        ctx.fill();
+
+        ctx.fillStyle = playing ? "#ef4444" : "#f3d2a2";
+        ctx.beginPath();
+        ctx.arc(42, 38, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#f3e8d8";
+        ctx.font = "700 12px sans-serif";
+        ctx.fillText(scenes[currentIdx].tag, 56, 42);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 26px Georgia, serif";
+        ctx.fillText(scenes[currentIdx].title, 28, canvas.height - 76);
+
+        ctx.fillStyle = "rgba(255,255,255,0.2)";
+        ctx.fillRect(0, 0, canvas.width, 4);
+        ctx.fillStyle = "#b58245";
+        ctx.fillRect(0, 0, canvas.width * ((currentIdx + t) / scenes.length), 4);
+
+        requestAnimationFrame(render);
+    }
+
+    syncTabs();
+    requestAnimationFrame(render);
+})();
+</script>
+{% endblock %}

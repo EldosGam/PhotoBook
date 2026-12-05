@@ -1,0 +1,1197 @@
+
+{% extends "base.html" %}
+
+{% block title %}PhotoBook — Ваша история{% endblock %}
+
+{% block content %}
+
+<style>
+.home {
+    background: #f8f6f2;
+    color: #292522;
+}
+
+.hero {
+    min-height: 570px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+    padding: 65px 9%;
+    background: #eae2d8;
+}
+
+.hero-text .label {
+    color: #b88b50;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin: 22px 0;
+}
+
+.hero p {
+    color: #777;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px #0002;
+}
+
+.main-btn {
+    display: inline-block;
+    margin-top: 25px;
+    background: #292522;
+    color: white;
+    padding: 16px 32px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    background: #b88b50;
+    transform: translateY(-3px);
+}
+
+.section {
+    padding: 85px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title span {
+    color: #b88b50;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.section-title p {
+    color: #888;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.service-item {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+    border-radius: 15px;
+    text-decoration: none;
+    color: white;
+}
+
+.service-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.service-item:hover img {
+    transform: scale(1.08);
+}
+
+.service-item div {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: flex-end;
+    flex-direction: column;
+    padding: 20px;
+    background: linear-gradient(transparent, #000b);
+}
+
+.service-item h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.service-item p {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.why-section {
+    background: #292522;
+    color: white;
+}
+
+.why-section .section-title h2 {
+    color: white;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.why-card {
+    background: #38332e;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.why-icon {
+    font-size: 38px;
+}
+
+.why-card h3 {
+    color: #d6ad75;
+}
+
+.why-card p {
+    color: #ccc;
+    line-height: 1.7;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 13px;
+    transition: .3s;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.03);
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    text-align: center;
+}
+
+.step {
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+}
+
+.step-number {
+    font-size: 35px;
+    color: #b88b50;
+    font-weight: bold;
+}
+
+.step p {
+    color: #888;
+    line-height: 1.6;
+}
+
+.reviews-section {
+    background: #eee7df;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.review-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.review-stars {
+    color: #b88b50;
+    font-size: 19px;
+    letter-spacing: 3px;
+}
+
+.review-card h3 {
+    margin-bottom: 10px;
+}
+
+.review-card p {
+    color: #777;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.review-author {
+    font-weight: bold;
+    color: #292522 !important;
+}
+
+.final-section {
+    text-align: center;
+    padding: 90px 20px;
+    background: #eae2d8;
+}
+
+.final-section h2 {
+    font-size: 35px;
+}
+
+.final-section p {
+    color: #777;
+}
+
+@media(max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .services-grid,
+    .gallery-grid,
+    .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .why-grid,
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .services-grid,
+    .gallery-grid,
+    .reviews-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 45px 20px;
+    }
+
+    .hero-image img {
+        height: 280px;
+    }
+
+    .section-title h2 {
+        font-size: 27px;
+    }
+}
+</style>
+
+<div class="home">
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <span class="label">PHOTOBOOK — ВАША ИСТОРИЯ</span>
+
+        <h1>
+            Сохрани моменты,
+            которые важны
+        </h1>
+
+        <p>
+            Выбирай фотографа, бронируй фотосессию
+            и создавай незабываемые воспоминания.
+            Мы поможем сохранить самые красивые
+            моменты твоей жизни.
+        </p>
+
+        <a href="/catalog" class="main-btn">
+            Выбрать фотосессию →
+        </a>
+
+    </div>
+
+    <div class="hero-image">
+        <img src="/static/images/categories/home-new.jpeg"
+             alt="Портретная фотосессия">
+    </div>
+
+</section>
+
+
+<!-- УСЛУГИ -->
+
+<section class="section">
+
+    <div class="section-title">
+        <span>НАШИ ВОЗМОЖНОСТИ</span>
+        <h2>Выбери свою фотосессию</h2>
+        <p>Для каждого важного события найдётся свой стиль.</p>
+    </div>
+
+    <div class="services-grid">
+
+        <a href="/catalog" class="service-item">
+            <img src="/static/images/categories/portrait.jpg">
+            <div>
+                <h3>Портретная съёмка</h3>
+                <p>Красивые индивидуальные фотографии</p>
+            </div>
+        </a>
+
+        <a href="/catalog" class="service-item">
+            <img src="/static/images/categories/wedding.jpg">
+            <div>
+                <h3>Свадебная съёмка</h3>
+                <p>История вашей любви</p>
+            </div>
+        </a>
+
+        <a href="/catalog" class="service-item">
+            <img src="/static/images/categories/kyz-uzatu.jpg">
+            <div>
+                <h3>Қыз ұзату</h3>
+                <p>Красота казахских традиций</p>
+            </div>
+        </a>
+
+        <a href="/catalog" class="service-item">
+            <img src="/static/images/categories/family.jpg">
+            <div>
+                <h3>Семейная съёмка</h3>
+                <p>Тёплые семейные воспоминания</p>
+            </div>
+        </a>
+
+    </div>
+
+    <div style="text-align:center">
+        <a href="/catalog" class="main-btn">
+            Смотреть все фотосессии →
+        </a>
+    </div>
+
+</section>
+
+
+
+<!-- ПОЧЕМУ МЫ -->
+
+<section class="section why-section">
+
+    <div class="section-title">
+        <span>НАШИ ПРЕИМУЩЕСТВА</span>
+        <h2>Почему выбирают PhotoBook?</h2>
+        <p>Мы заботимся о качестве каждой фотографии.</p>
+    </div>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+            <div class="why-icon">📷</div>
+            <h3>Современная камера</h3>
+            <p>
+                Использование профессиональной
+                фототехники для получения чётких,
+                детализированных и качественных снимков.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">✨</div>
+            <h3>Высокое качество</h3>
+            <p>
+                Хорошее освещение, качественная оптика,
+                правильные настройки камеры и
+                профессиональная обработка фотографий.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">❤️</div>
+            <h3>Особенный подход</h3>
+            <p>
+                Помощь с выбором образа, места съёмки,
+                позированием и созданием
+                красивой атмосферы.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">🎨</div>
+            <h3>Обработка фотографий</h3>
+            <p>
+                Цветокоррекция, ретушь и
+                аккуратная обработка снимков
+                для красивого результата.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">🌿</div>
+            <h3>Любая локация</h3>
+            <p>
+                Фотосессии в студии, на природе,
+                в городе и в других
+                красивых местах.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">⭐</div>
+            <h3>Удобное бронирование</h3>
+            <p>
+                Выбирайте категорию, дату и время.
+                Оставляйте заявку онлайн
+                без лишних сложностей.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ГАЛЕРЕЯ -->
+
+<section class="section">
+
+    <div class="section-title">
+        <span>НАШИ РАБОТЫ</span>
+        <h2>Моменты, которые остаются</h2>
+        <p>Каждая фотография рассказывает свою историю.</p>
+    </div>
+
+    <div class="gallery-grid">
+
+        <img src="/static/images/categories/model.jpg"
+             alt="Модельная фотосессия">
+
+        <img src="/static/images/categories/date.jpg"
+             alt="Романтическая фотосессия">
+
+        <img src="/static/images/categories/proposal.jpg"
+             alt="Предложение руки и сердца">
+
+        <img src="/static/images/categories/tusau-keser.jpg"
+             alt="Тұсау кесер">
+
+    </div>
+
+</section>
+
+
+<!-- КАК ЗАБРОНИРОВАТЬ -->
+
+<section class="section">
+
+    <div class="section-title">
+        <span>ВСЁ ПРОСТО</span>
+        <h2>Как забронировать фотосессию?</h2>
+    </div>
+
+    <div class="steps-grid">
+
+        <div class="step">
+            <div class="step-number">01</div>
+            <h3>Выберите категорию</h3>
+            <p>
+                Найдите подходящий вид фотосессии
+                в нашем каталоге.
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">02</div>
+            <h3>Заполните заявку</h3>
+            <p>
+                Укажите свои данные,
+                город, адрес, дату и время.
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">03</div>
+            <h3>Ожидайте подтверждения</h3>
+            <p>
+                Администратор рассмотрит заявку
+                и свяжется с вами.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ОТЗЫВЫ -->
+
+<style>
+.reviews-section {
+    background: #efe8df;
+}
+
+.reviews-layout {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 390px 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.review-form-card {
+    background: #ffffff;
+    border: 1px solid #e3dbd0;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 14px 36px rgba(34, 29, 25, 0.07);
+    position: sticky;
+    top: 92px;
+}
+
+.review-form-card h3 {
+    font-size: 22px;
+    color: #221d19;
+    margin-bottom: 6px;
+}
+
+.review-form-card > p {
+    font-size: 13px;
+    color: #6c635b;
+    margin-bottom: 18px;
+}
+
+.rev-form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.rev-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.rev-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #221d19;
+}
+
+.rev-field input[type="text"],
+.rev-field select,
+.rev-field textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid #ddd4c7;
+    background: #faf8f5;
+    font-size: 14px;
+    color: #221d19;
+    font-family: inherit;
+}
+
+.rev-field input:focus,
+.rev-field select:focus,
+.rev-field textarea:focus {
+    outline: none;
+    border-color: #b58245;
+    background: #ffffff;
+}
+
+.star-picker {
+    display: flex;
+    gap: 6px;
+}
+
+.star-btn {
+    border: 1px solid #e5ddd1;
+    background: #faf8f5;
+    color: #c7bdb0;
+    font-size: 22px;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.star-btn.active {
+    color: #b58245;
+    background: #faf3e8;
+    border-color: #e4cfa9;
+}
+
+.photo-upload-box {
+    border: 1.5px dashed #d5c9b8;
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+    background: #faf8f5;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.photo-upload-box:hover {
+    border-color: #b58245;
+    background: #faf3e8;
+}
+
+.photo-upload-box span {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #221d19;
+}
+
+.photo-upload-box small {
+    font-size: 11px;
+    color: #7d7369;
+}
+
+.photo-preview-wrap {
+    display: none;
+    position: relative;
+    margin-top: 8px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e3dbd0;
+}
+
+.photo-preview-wrap img {
+    width: 100%;
+    max-height: 170px;
+    object-fit: cover;
+    display: block;
+}
+
+.remove-photo-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    border: none;
+    background: rgba(24, 20, 17, 0.78);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.rev-submit-btn {
+    margin-top: 4px;
+    width: 100%;
+    border: none;
+    border-radius: 999px;
+    background: #221d19;
+    color: #ffffff;
+    padding: 13px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.rev-submit-btn:hover {
+    background: #b58245;
+}
+
+.rev-status {
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    min-height: 18px;
+}
+
+.reviews-feed {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.review-card {
+    background: #ffffff;
+    border: 1px solid #e6dfd5;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(34, 29, 25, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.review-photo-box {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background: #221d19;
+    cursor: zoom-in;
+}
+
+.review-photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.review-card:hover .review-photo-box img {
+    transform: scale(1.04);
+}
+
+.review-card-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.review-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.review-stars {
+    color: #b58245;
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.review-cat-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: #8e612b;
+    background: #faf3e8;
+    border: 1px solid #ead9be;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.review-comment-text {
+    color: #3e3832;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.review-footer-row {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #f1ece4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.review-author-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.review-mini-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #b58245, #221d19);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.review-author-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #221d19;
+}
+
+.review-date-small {
+    font-size: 11px;
+    color: #8b8177;
+}
+
+.rev-del-btn {
+    border: none;
+    background: transparent;
+    color: #b91c1c;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+}
+
+.rev-del-btn:hover {
+    background: #fef2f2;
+}
+
+/* Lightbox for review photo */
+.photo-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 12, 10, 0.86);
+    z-index: 900;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: zoom-out;
+}
+
+.photo-lightbox.open {
+    display: flex;
+}
+
+.photo-lightbox img {
+    max-width: 92vw;
+    max-height: 88vh;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 960px) {
+    .reviews-layout {
+        grid-template-columns: 1fr;
+    }
+    .review-form-card {
+        position: static;
+    }
+}
+
+@media (max-width: 620px) {
+    .reviews-feed {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<section class="section reviews-section" id="reviews">
+
+    <div class="section-title">
+        <span>МНЕНИЯ КЛИЕНТОВ</span>
+        <h2>Отзывы о PhotoBook</h2>
+        <p>
+            Поделитесь впечатлениями о фотосессии, оставьте комментарий и прикрепите любимый кадр со съёмки.
+        </p>
+    </div>
+
+    <div class="reviews-layout">
+        <!-- Форма добавления отзыва -->
+        <div class="review-form-card">
+            <h3>Оставить отзыв</h3>
+            <p>Ваш комментарий и фото сразу появятся в ленте отзывов</p>
+
+            <form id="reviewSubmitForm" class="rev-form">
+                <div class="rev-field">
+                    <label>Оценка съёмки</label>
+                    <div class="star-picker" id="starPicker">
+                        <button type="button" class="star-btn active" data-val="1">★</button>
+                        <button type="button" class="star-btn active" data-val="2">★</button>
+                        <button type="button" class="star-btn active" data-val="3">★</button>
+                        <button type="button" class="star-btn active" data-val="4">★</button>
+                        <button type="button" class="star-btn active" data-val="5">★</button>
+                    </div>
+                    <input type="hidden" id="rev_rating" value="5">
+                </div>
+
+                <div class="rev-field">
+                    <label for="rev_author">Ваше имя *</label>
+                    <input type="text" id="rev_author" placeholder="Как вас зовут?" minlength="2" maxlength="100" required>
+                </div>
+
+                <div class="rev-field">
+                    <label for="rev_category">Какая была фотосессия</label>
+                    <select id="rev_category">
+                        <option value="Портретная фотосессия">Портретная фотосессия</option>
+                        <option value="Свадебная фотосессия">Свадебная фотосессия</option>
+                        <option value="Қыз ұзату">Қыз ұзату</option>
+                        <option value="Тұсау кесер">Тұсау кесер</option>
+                        <option value="Модельная фотосессия">Модельная фотосессия</option>
+                        <option value="Романтическое свидание">Романтическое свидание</option>
+                        <option value="Предложение руки и сердца">Предложение руки и сердца</option>
+                        <option value="Семейная фотосессия">Семейная фотосессия</option>
+                        <option value="Тренировка / спорт">Тренировка / спорт</option>
+                    </select>
+                </div>
+
+                <div class="rev-field">
+                    <label for="rev_comment">Комментарий / отзыв *</label>
+                    <textarea id="rev_comment" rows="3" placeholder="Расскажите, как прошла съёмка, понравился ли результат..." minlength="3" required></textarea>
+                </div>
+
+                <div class="rev-field">
+                    <label>Фотография со съёмки (необязательно)</label>
+                    <label class="photo-upload-box" for="rev_photo">
+                        <span>📷 Нажмите, чтобы прикрепить фото</span>
+                        <small>JPG, PNG или WEBP до 8 МБ</small>
+                    </label>
+                    <input type="file" id="rev_photo" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+
+                    <div class="photo-preview-wrap" id="revPhotoPreviewWrap">
+                        <img id="revPhotoPreviewImg" src="" alt="Предпросмотр">
+                        <button type="button" class="remove-photo-btn" id="removeRevPhotoBtn">✕ Убрать</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="rev-submit-btn" id="revSubmitBtn">
+                    Отправить отзыв
+                </button>
+
+                <p id="revStatus" class="rev-status"></p>
+            </form>
+        </div>
+
+        <!-- Лента отзывов -->
+        <div class="reviews-feed" id="reviewsFeed">
+            <p style="color: #6c635b;">Загрузка отзывов...</p>
+        </div>
+    </div>
+
+</section>
+
+<div class="photo-lightbox" id="reviewLightbox" onclick="this.classList.remove('open')">
+    <img id="reviewLightboxImg" src="" alt="Фото из отзыва">
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", async function() {
+    const token = localStorage.getItem("access_token");
+    let currentUser = null;
+
+    if (token) {
+        try {
+            const meRes = await fetch("/auth/me", {
+                headers: { "Authorization": "Bearer " + token }
+            });
+            if (meRes.ok) {
+                currentUser = await meRes.json();
+                const authorInput = document.getElementById("rev_author");
+                if (authorInput && !authorInput.value) {
+                    authorInput.value = currentUser.username || "";
+                }
+            }
+        } catch (_) {}
+    }
+
+    // Star rating selector
+    const starBtns = document.querySelectorAll("#starPicker .star-btn");
+    const ratingInput = document.getElementById("rev_rating");
+    starBtns.forEach(btn => {
+        btn.addEventListener("click", function() {
+            const val = Number(this.dataset.val);
+            ratingInput.value = String(val);
+            starBtns.forEach(b => {
+                b.classList.toggle("active", Number(b.dataset.val) <= val);
+            });
+        });
+    });
+
+    // Image preview
+    const photoInput = document.getElementById("rev_photo");
+    const previewWrap = document.getElementById("revPhotoPreviewWrap");
+    const previewImg = document.getElementById("revPhotoPreviewImg");
+    const removePhotoBtn = document.getElementById("removeRevPhotoBtn");
+
+    photoInput.addEventListener("change", function() {
+        const file = this.files && this.files[0];
+        if (!file) {
+            previewWrap.style.display = "none";
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+            previewImg.src = ev.target.result;
+            previewWrap.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+    });
+
+    removePhotoBtn.addEventListener("click", function() {
+        photoInput.value = "";
+        previewImg.src = "";
+        previewWrap.style.display = "none";
+    });
+
+    function esc(text) {
+        return String(text ?? "").replace(/[&<>"']/g, c => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        })[c]);
+    }
+
+    function openLightbox(src) {
+        document.getElementById("reviewLightboxImg").src = src;
+        document.getElementById("reviewLightbox").classList.add("open");
+    }
+    window.openReviewLightbox = openLightbox;
+
+    async function loadReviews() {
+        const feed = document.getElementById("reviewsFeed");
+        try {
+            const res = await fetch("/reviews/");
+            const list = await res.json();
+            if (!Array.isArray(list) || list.length === 0) {
+                feed.innerHTML = '<p style="color:#6c635b;">Пока нет отзывов — станьте первым!</p>';
+                return;
+            }
+            feed.innerHTML = "";
+            list.forEach(rev => {
+                const stars = "★".repeat(Math.max(1, Math.min(5, rev.rating || 5))) +
+                              "☆".repeat(Math.max(0, 5 - (rev.rating || 5)));
+                const initial = (rev.author_name || "К").trim().charAt(0).toUpperCase();
+                const dateStr = rev.created_at
+                    ? new Date(rev.created_at).toLocaleDateString("ru-RU", { day: "2-digit", month: "short", year: "numeric" })
+                    : "Клиент PhotoBook";
+
+                const canDelete = currentUser && (currentUser.role === "admin" || currentUser.id === rev.user_id);
+
+                const card = document.createElement("article");
+                card.className = "review-card";
+                card.innerHTML = `
+                    ${rev.photo_url ? `
+                        <div class="review-photo-box" onclick="openReviewLightbox('${esc(rev.photo_url)}')">
+                            <img src="${esc(rev.photo_url)}" alt="Фото отзыва ${esc(rev.author_name)}">
+                        </div>
+                    ` : ""}
+                    <div class="review-card-body">
+                        <div class="review-top-row">
+                            <span class="review-stars">${stars}</span>
+                            ${rev.category_name ? `<span class="review-cat-tag">${esc(rev.category_name)}</span>` : ""}
+                        </div>
+                        <p class="review-comment-text">${esc(rev.comment)}</p>
+                        <div class="review-footer-row">
+                            <div class="review-author-info">
+                                <div class="review-mini-avatar">${esc(initial)}</div>
+                                <div>
+                                    <div class="review-author-name">${esc(rev.author_name)}</div>
+                                    <div class="review-date-small">${esc(dateStr)}</div>
+                                </div>
+                            </div>
+                            ${canDelete ? `<button type="button" class="rev-del-btn" onclick="deleteReview(${rev.id})">Удалить</button>` : ""}
+                        </div>
+                    </div>
+                `;
+                feed.appendChild(card);
+            });
+        } catch (_) {
+            feed.innerHTML = '<p style="color:#b91c1c;">Не удалось загрузить отзывы.</p>';
+        }
+    }
+
+    window.deleteReview = async function(id) {
+        if (!token) return;
+        if (!confirm("Удалить этот отзыв?")) return;
+        try {
+            const res = await fetch(`/reviews/${id}`, {
+                method: "DELETE",
+                headers: { "Authorization": "Bearer " + token }
+            });
+            if (res.ok) {
+                if (window.showToast) window.showToast("Отзыв удалён");
+                await loadReviews();
+            }
+        } catch (_) {}
+    };
+
+    document.getElementById("reviewSubmitForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+        const statusEl = document.getElementById("revStatus");
+        const submitBtn = document.getElementById("revSubmitBtn");
+
+        const formData = new FormData();
+        formData.append("author_name", document.getElementById("rev_author").value.trim());
+        formData.append("category_name", document.getElementById("rev_category").value);
+        formData.append("rating", document.getElementById("rev_rating").value);
+        formData.append("comment", document.getElementById("rev_comment").value.trim());
+
+        if (photoInput.files && photoInput.files[0]) {
+            formData.append("photo", photoInput.files[0]);
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Публикация...";
+        statusEl.textContent = "";
+
+        try {
+            const headers = {};
+            if (token) headers["Authorization"] = "Bearer " + token;
+
+            const res = await fetch("/reviews/", {
+                method: "POST",
+                headers,
+                body: formData
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                throw new Error(data.detail || "Не удалось отправить отзыв");
+            }
+
+            document.getElementById("rev_comment").value = "";
+            photoInput.value = "";
+            previewImg.src = "";
+            previewWrap.style.display = "none";
+
+            statusEl.style.color = "#15803d";
+            statusEl.textContent = "Спасибо! Ваш отзыв опубликован.";
+            if (window.showToast) window.showToast("Отзыв добавлен ✓");
+            await loadReviews();
+        } catch (err) {
+            statusEl.style.color = "#b91c1c";
+            statusEl.textContent = err.message;
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Отправить отзыв";
+        }
+    });
+
+    await loadReviews();
+});
+</script>
+
+<!-- ЗАКЛЮЧИТЕЛЬНЫЙ БЛОК -->
+
+<section class="final-section">
+
+    <h2>Создадим красивые воспоминания вместе?</h2>
+
+    <p>
+        Выбери фотосессию и сохрани самые важные моменты своей жизни.
+    </p>
+
+    <a href="/catalog" class="main-btn">
+        Забронировать фотосессию →
+    </a>
+
+</section>
+
+</div>
+
+{% endblock %}

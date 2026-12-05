@@ -1,0 +1,1272 @@
+{% extends "base.html" %}
+{% block title %}Каталог фотосессий — PhotoBook{% endblock %}
+{% block content %}
+<style>
+.catalog {
+    background: #f8f6f2;
+    padding: 56px 25px 70px;
+    min-height: 80vh;
+}
+.catalog-container {
+    max-width: 1140px;
+    margin: auto;
+}
+.catalog-header {
+    text-align: center;
+    margin-bottom: 36px;
+}
+.catalog-label {
+    color: #b48346;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 700;
+}
+.catalog-header h1 {
+    font-size: 38px;
+    color: #231f1c;
+    margin: 12px 0;
+}
+.catalog-header p {
+    color: #6f675f;
+    max-width: 660px;
+    margin: auto;
+}
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 54px;
+}
+.category-card {
+    position: relative;
+    height: 230px;
+    overflow: hidden;
+    border-radius: 18px;
+    text-decoration: none;
+    background: #ddd;
+    box-shadow: 0 10px 26px rgba(0,0,0,.08);
+    transition: transform .3s ease;
+}
+.category-card:hover {
+    transform: translateY(-5px);
+}
+.category-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s ease;
+}
+.category-card:hover img {
+    transform: scale(1.07);
+}
+.category-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 25%, rgba(20,17,15,.84));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 18px;
+}
+.category-overlay h3 {
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+.category-overlay span {
+    color: #e6dfd5;
+    font-size: 12px;
+}
+.packages-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+.packages-toolbar h2 {
+    font-size: 28px;
+    color: #231f1c;
+}
+.search-input {
+    min-width: 260px;
+    padding: 11px 16px;
+    border-radius: 999px;
+    border: 1px solid #dfd7cb;
+    background: #fff;
+    font-size: 14px;
+}
+.services-packages-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+.package-card {
+    background: #fff;
+    border: 1px solid #ebe4da;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+.package-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+.package-top h3 {
+    font-size: 19px;
+    color: #231f1c;
+}
+.package-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #8f632e;
+    background: #faf3e8;
+    border: 1px solid #ead9be;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+.package-meta {
+    font-size: 13px;
+    color: #6f675f;
+    margin-top: 4px;
+}
+.package-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.btn-book-pkg {
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 999px;
+    border: none;
+    background: #231f1c;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background .25s ease;
+}
+.btn-book-pkg:hover {
+    background: #b48346;
+}
+
+/* Booking Modal */
+.booking-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 17, 15, 0.62);
+    backdrop-filter: blur(4px);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+.booking-modal-backdrop.open {
+    display: flex;
+}
+.booking-modal {
+    width: 100%;
+    max-width: 620px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1px solid #e6dfd5;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+    padding: 32px;
+    position: relative;
+}
+.modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+.modal-head h3 {
+    font-size: 24px;
+    color: #231f1c;
+    margin-top: 4px;
+}
+.modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #e2dbd0;
+    background: #faf8f5;
+    color: #231f1c;
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.modal-close:hover {
+    background: #efe8de;
+}
+.modal-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+.modal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.modal-field.full {
+    grid-column: 1 / -1;
+}
+.modal-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #231f1c;
+}
+.modal-field input,
+.modal-field select,
+.modal-field textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid #ddd4c7;
+    background: #faf8f5;
+    font-size: 14px;
+    color: #231f1c;
+    font-family: inherit;
+}
+.modal-field input:focus,
+.modal-field select:focus,
+.modal-field textarea:focus {
+    outline: none;
+    border-color: #b48346;
+    background: #ffffff;
+}
+.modal-submit {
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 999px;
+    background: #231f1c;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.modal-submit:hover {
+    background: #b48346;
+}
+#modalStatus {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+}
+@media(max-width: 900px) {
+    .category-grid { grid-template-columns: repeat(2, 1fr); }
+    .services-packages-grid { grid-template-columns: 1fr; }
+}
+@media(max-width: 600px) {
+    .category-grid { grid-template-columns: 1fr; }
+    .modal-form-grid { grid-template-columns: 1fr; }
+    .booking-modal { padding: 22px 18px; }
+}
+
+.prep-guide-section {
+    margin-top: 52px;
+    background: #ffffff;
+    border: 1px solid #ebe4da;
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.04);
+}
+.prep-guide-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+.prep-guide-head h2 {
+    font-size: 26px;
+    color: #231f1c;
+    margin: 0;
+}
+.prep-guide-head p {
+    font-size: 14px;
+    color: #6f675f;
+    margin: 4px 0 0;
+}
+.btn-gift-cert {
+    border: 1px solid #d9b88c;
+    background: #faf3e8;
+    color: #8f632e;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.btn-gift-cert:hover {
+    background: #b48346;
+    border-color: #b48346;
+    color: #ffffff;
+}
+.prep-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+.prep-card {
+    background: #faf8f5;
+    border: 1px solid #ede6dc;
+    border-radius: 16px;
+    padding: 18px;
+}
+.prep-card h3 {
+    font-size: 17px;
+    color: #231f1c;
+    margin: 0 0 8px;
+}
+.prep-card ul {
+    margin: 0;
+    padding-left: 18px;
+    color: #5e564e;
+    font-size: 13px;
+    line-height: 1.6;
+}
+@media(max-width: 900px) {
+    .prep-cards-grid { grid-template-columns: 1fr; }
+}
+
+
+.studio-features-block {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 24px;
+    align-items: start;
+}
+.calc-card, .gift-card-box, .series-showcase-box {
+    background: #ffffff;
+    border: 1px solid #ebe4da;
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.04);
+}
+.calc-card h2, .gift-card-box h2, .series-showcase-box h2 {
+    font-size: 24px;
+    color: #231f1c;
+    margin: 0 0 8px;
+}
+.calc-sub {
+    font-size: 14px;
+    color: #6f675f;
+    margin: 0 0 18px;
+}
+.calc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+}
+.calc-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #4b433b;
+    margin-bottom: 6px;
+}
+.calc-field select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid #ddd4c7;
+    background: #faf8f5;
+    font-size: 14px;
+    color: #231f1c;
+}
+.calc-addons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+.addon-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #faf8f5;
+    border: 1px solid #e2d9cb;
+    font-size: 13px;
+    color: #231f1c;
+    cursor: pointer;
+}
+.calc-summary {
+    background: #231f1c;
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+}
+.calc-summary-line {
+    font-size: 13px;
+    color: #e6dfd5;
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+.calc-total {
+    font-size: 22px;
+    font-weight: 700;
+    color: #f3d2a2;
+}
+.gift-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.gift-option-card {
+    border: 1px solid #e6dfd5;
+    background: #faf8f5;
+    border-radius: 16px;
+    padding: 15px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.gift-option-card.active, .gift-option-card:hover {
+    border-color: #b48346;
+    background: #faf3e8;
+}
+.gift-option-card strong {
+    display: block;
+    font-size: 16px;
+    color: #231f1c;
+    margin-bottom: 4px;
+}
+.gift-option-card span {
+    font-size: 13px;
+    color: #6f675f;
+}
+.prep-mode-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+.prep-mode-btn {
+    border: 1px solid #ddd4c7;
+    background: #faf8f5;
+    color: #231f1c;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.prep-mode-btn.active {
+    background: #231f1c;
+    color: #ffffff;
+    border-color: #231f1c;
+}
+.series-showcase-box {
+    margin-top: 44px;
+}
+.series-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 18px;
+}
+.series-item-card {
+    background: #faf8f5;
+    border: 1px solid #ebe4da;
+    border-radius: 18px;
+    overflow: hidden;
+}
+.series-item-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+.series-item-body {
+    padding: 16px;
+}
+.series-item-body h3 {
+    font-size: 17px;
+    color: #231f1c;
+    margin: 0 0 6px;
+}
+.series-item-meta {
+    font-size: 12px;
+    font-weight: 700;
+    color: #8f632e;
+    margin-bottom: 8px;
+}
+.series-item-body p {
+    font-size: 13px;
+    color: #5e564e;
+    line-height: 1.55;
+    margin: 0;
+}
+@media(max-width: 900px) {
+    .studio-features-block, .series-cards-grid, .calc-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.cert-order-box {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: #faf8f5;
+    border: 1px solid #e6dfd5;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.cert-mode-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.cert-mode-btn {
+    flex: 1;
+    min-width: 120px;
+    border: 1px solid #d8cfc2;
+    background: #ffffff;
+    color: #231f1c;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.cert-mode-btn.active {
+    background: #231f1c;
+    color: #ffffff;
+    border-color: #231f1c;
+}
+.cert-mini-input {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 11px;
+    border: 1px solid #ddd4c7;
+    background: #ffffff;
+    font-size: 13px;
+    color: #231f1c;
+    font-family: inherit;
+}
+
+</style>
+
+<section class="catalog">
+    <div class="catalog-container">
+        <div class="catalog-header">
+            <span class="catalog-label">КАТАЛОГ СЪЁМОК</span>
+            <h1>Выберите стиль вашей истории</h1>
+            <p>Откройте категорию для примеров работ или нажмите «Забронировать» на выбранном формате — детали съёмки уточнит фотограф после заявки.</p>
+        </div>
+
+        <div class="category-grid">
+            {% for cat in categories %}
+            <a href="/categories/page/{{ cat.id }}" class="category-card">
+                <img src="{{ cat.image or '/static/images/categories/portrait.jpg' }}" alt="{{ cat.name }}">
+                <div class="category-overlay">
+                    <h3>{{ cat.name }}</h3>
+                    <span>{{ cat.description or 'Смотреть подробнее →' }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+
+        <div class="packages-toolbar">
+            <h2>Форматы фотосессий</h2>
+            <input type="text" id="pkgSearch" class="search-input" placeholder="Поиск формата (портрет, свадьба, семья...)">
+        </div>
+
+        <div class="services-packages-grid" id="packagesGrid">
+            {% for srv in services %}
+            <div class="package-card" data-title="{{ (srv.title ~ ' ' ~ (srv.description or ''))|lower }}">
+                <div>
+                    <div class="package-top">
+                        <h3>{{ srv.title }}</h3>
+                        <span class="package-tag">{{ srv.category.name if srv.category else 'Съёмка' }}</span>
+                    </div>
+                    <p class="package-meta">Примерная длительность: {{ srv.duration }} ч.</p>
+                    <p style="margin-top: 8px; color: #555; font-size: 14px;">{{ srv.description or 'Профессиональная фотосъёмка с обработкой.' }}</p>
+                </div>
+                <div class="package-actions">
+                    <button type="button"
+                            class="btn-book-pkg"
+                            data-category-id="{{ srv.category_id or '' }}"
+                            data-service-title="{{ srv.title|e }}"
+                            onclick="openCatalogBooking(this)">
+                        Забронировать
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        
+        <div class="studio-features-block" id="calculator-and-gifts">
+            <div class="calc-card">
+                <h2>Калькулятор фотосессии</h2>
+                <p class="calc-sub">Выберите категорию, длительность, локацию и опции — расчёт обновится сразу.</p>
+
+                <div class="calc-grid">
+                    <div class="calc-field">
+                        <label for="calcCategory">Категория</label>
+                        <select id="calcCategory">
+                            <option value="Портретная фотосессия" data-base="18000">Портретная фотосессия</option>
+                            <option value="Семейная фотосессия" data-base="25000">Семейная фотосессия</option>
+                            <option value="Романтическое свидание" data-base="21000">Романтическое свидание</option>
+                            <option value="Свадебная фотосессия" data-base="45000">Свадебная фотосессия</option>
+                            <option value="Қыз ұзату / Тұсау кесер" data-base="38000">Қыз ұзату / Тұсау кесер</option>
+                        </select>
+                    </div>
+                    <div class="calc-field">
+                        <label for="calcHours">Длительность</label>
+                        <select id="calcHours">
+                            <option value="1" data-mult="1">1 час</option>
+                            <option value="2" data-mult="1.8">2 часа</option>
+                            <option value="3" data-mult="2.6">3 часа</option>
+                        </select>
+                    </div>
+                    <div class="calc-field">
+                        <label for="calcLocation">Локация</label>
+                        <select id="calcLocation">
+                            <option value="Студия" data-add="4000">Студия (+4 000 ₸)</option>
+                            <option value="Улица / прогулка" data-add="0">Улица / прогулка (0 ₸)</option>
+                            <option value="Дома / выезд" data-add="3000">Дома / выезд (+3 000 ₸)</option>
+                        </select>
+                    </div>
+                    <div class="calc-field">
+                        <label for="calcPlanHint">Формат передачи</label>
+                        <select id="calcPlanHint">
+                            <option value="Онлайн-галерея + цветокоррекция">Онлайн-галерея + цветокоррекция</option>
+                            <option value="Расширенная ретушь + галерея">Расширенная ретушь + галерея</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="calc-addons">
+                    <label class="addon-chip"><input type="checkbox" class="calc-addon-cb" data-label="Ускоренная отдача (24 ч)" data-price="6000"> Ускоренная отдача (+6 000 ₸)</label>
+                    <label class="addon-chip"><input type="checkbox" class="calc-addon-cb" data-label="Визаж и укладка" data-price="12000"> Визаж и укладка (+12 000 ₸)</label>
+                    <label class="addon-chip"><input type="checkbox" class="calc-addon-cb" data-label="Печать фото / фотокнига" data-price="9000"> Печать / фотокнига (+9 000 ₸)</label>
+                </div>
+
+                <div class="calc-summary">
+                    <div class="calc-summary-line" id="calcSummaryText">Портретная фотосессия • 1 час • Студия</div>
+                    <div class="calc-total" id="calcTotalPrice">22 000 ₸</div>
+                </div>
+
+                <button type="button" class="btn-book-pkg" onclick="applyCalculatorToBooking()">Перенести расчёт в форму заявки</button>
+            </div>
+
+            <div class="gift-card-box" id="gift-certificates">
+                <h2>Подарочные сертификаты</h2>
+                <p class="calc-sub">Именной сертификат в красивом оформлении для близких и друзей.</p>
+
+                <div class="gift-options" id="giftOptionsList">
+                    <div class="gift-option-card active" data-title="Сертификат «Индивидуальный портрет»" onclick="selectGiftCard(this)">
+                        <strong>Сертификат «Индивидуальный портрет»</strong>
+                        <span>1 час съёмки, светлый или студийный фон, 15 фото в ретуши</span>
+                    </div>
+                    <div class="gift-option-card" data-title="Сертификат «Романтическое свидание»" onclick="selectGiftCard(this)">
+                        <strong>Сертификат «Романтическое свидание»</strong>
+                        <span>Съёмка для двоих на закате или в студии, живые кадры пары</span>
+                    </div>
+                    <div class="gift-option-card" data-title="Сертификат «Семейная история»" onclick="selectGiftCard(this)">
+                        <strong>Сертификат «Семейная история»</strong>
+                        <span>Тёплая съёмка всей семьи, помощь с образами и печать лучших кадров</span>
+                    </div>
+                </div>
+
+                <div class="cert-order-box">
+                    <div class="cert-mode-row" id="certDeliveryModeRow">
+                        <button type="button" class="cert-mode-btn active" data-mode="Доставка">🚚 Доставка по адресу</button>
+                        <button type="button" class="cert-mode-btn" data-mode="Самовывоз">🏬 Самовывоз</button>
+                    </div>
+                    <input type="tel" id="certPhoneInput" class="cert-mini-input" placeholder="Номер телефона (например, +7 777 123 45 67)">
+                    <input type="text" id="certAddressInput" class="cert-mini-input" placeholder="Адрес доставки (улица, дом, кв.) или точка самовывоза">
+                </div>
+
+                <button type="button" class="btn-book-pkg" style="margin-top: 12px;" onclick="openSelectedGiftCertificate()">Заказать сертификат</button>
+            </div>
+        </div>
+
+        <div class="series-showcase-box" id="series-gallery">
+            <h2>Примеры серий, свет и локации</h2>
+            <p class="calc-sub">Как выглядят кадры до бережной обработки и после цветокоррекции в разных локациях.</p>
+            <div class="series-cards-grid">
+                <div class="series-item-card">
+                    <img src="/static/images/portrait/portrait2.jpeg" alt="Портрет на светлом фоне">
+                    <div class="series-item-body">
+                        <div class="series-item-meta">ДО / ПОСЛЕ • СТУДИЯ • 85MM F/1.4</div>
+                        <h3>Светлый студийный портрет</h3>
+                        <p>До: ровный исходник с нейтральным балансом. После: мягкое тепло кожи, чистый белый фон и деликатная ретушь.</p>
+                    </div>
+                </div>
+                <div class="series-item-card">
+                    <img src="/static/images/categories_date/data1.jpeg" alt="Прогулка на закате">
+                    <div class="series-item-body">
+                        <div class="series-item-meta">СЕРИЯ • УЛИЦА / ЗАКАТ • 50MM F/1.2</div>
+                        <h3>Прогулка в золотой час</h3>
+                        <p>До: контровый вечерний свет. После: глубокие тени, тёплый закатный контур и естественная киноплёночная гамма.</p>
+                    </div>
+                </div>
+                <div class="series-item-card">
+                    <img src="/static/images/categories_family/family1.jpeg" alt="Семейная съёмка">
+                    <div class="series-item-body">
+                        <div class="series-item-meta">СЕРИЯ • ДОМ / СВЕТ • 24–70MM F/2.8</div>
+                        <h3>Семейная съёмка в движении</h3>
+                        <p>До: живой репортаж без постановки. После: выровненный свет, уютные кремовые тона и акцент на эмоциях семьи.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="prep-guide-section" id="prep-checklist">
+            <div class="prep-guide-head">
+                <div>
+                    <h2>Как подготовиться к съёмке</h2>
+                    <p>Короткие подсказки, чтобы на площадке было легко, спокойно и комфортно.</p>
+                </div>
+                <button type="button" class="btn-gift-cert" onclick="openGiftCertificateBooking()">🎁 Оформить подарочный сертификат</button>
+            </div>
+            <div class="prep-mode-tabs" id="prepModeTabs">
+                <button type="button" class="prep-mode-btn active" data-mode="studio">Студия</button>
+                <button type="button" class="prep-mode-btn" data-mode="walk">Прогулка</button>
+                <button type="button" class="prep-mode-btn" data-mode="family">Семья и свадьба</button>
+            </div>
+            <div class="prep-cards-grid" id="prepDynamicGrid"></div>
+        </div>
+
+    </div>
+</section>
+
+<div class="booking-modal-backdrop" id="catalogBookingModal" aria-hidden="true">
+    <div class="booking-modal">
+        <div class="modal-head">
+            <div>
+                <span class="catalog-label" style="letter-spacing: 2px;">ОНЛАЙН-ЗАЯВКА</span>
+                <h3 id="modalTitle">Забронировать съёмку</h3>
+            </div>
+            <button type="button" class="modal-close" onclick="closeCatalogBooking()" aria-label="Закрыть">&times;</button>
+        </div>
+
+        <form id="catalogBookingForm">
+            <div class="modal-form-grid">
+                <div class="modal-field">
+                    <label for="b_first_name">Имя *</label>
+                    <input type="text" id="b_first_name" placeholder="Например, Алия" required>
+                </div>
+
+                <div class="modal-field">
+                    <label for="b_last_name">Фамилия *</label>
+                    <input type="text" id="b_last_name" placeholder="Например, Нурланова" required>
+                </div>
+
+                <div class="modal-field">
+                    <label for="b_phone">Номер для контакта *</label>
+                    <input type="tel" id="b_phone" placeholder="+7 777 123 45 67" required>
+                </div>
+
+                <div class="modal-field">
+                    <label for="b_city">Город *</label>
+                    <input type="text" id="b_city" placeholder="Например, Кокшетау" required>
+                </div>
+
+                <div class="modal-field full">
+                    <label for="b_address">Адрес съёмки *</label>
+                    <input type="text" id="b_address" placeholder="Укажите адрес студии, дома или локации" required>
+                </div>
+
+                <div class="modal-field full">
+                    <label for="b_category_id">Категория фотосессии (8 категорий) *</label>
+                    <select id="b_category_id" required>
+                        <option value="">Выберите категорию</option>
+                        {% for cat in categories[:8] %}
+                        <option value="{{ cat.id }}">{{ cat.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="modal-field">
+                    <label for="b_date">Желаемая дата *</label>
+                    <input type="date" id="b_date" required>
+                </div>
+
+                <div class="modal-field">
+                    <label for="b_time">Желаемое время *</label>
+                    <input type="time" id="b_time" required>
+                </div>
+
+                <div class="modal-field">
+                    <label for="b_style">Фон / атмосфера</label>
+                    <select id="b_style">
+                        <option value="Светлый фон">Светлый фон</option>
+                        <option value="Тёмный / студийный свет">Тёмный / студийный свет</option>
+                        <option value="Природа / улица">Природа / улица</option>
+                        <option value="Домашняя / тёплая атмосфера">Домашняя / тёплая атмосфера</option>
+                    </select>
+                </div>
+
+                <div class="modal-field">
+                    <label for="b_people">Количество участников</label>
+                    <input type="number" id="b_people" min="1" max="50" value="1">
+                </div>
+
+                <div class="modal-field full">
+                    <label for="b_comment">Комментарий клиента</label>
+                    <textarea id="b_comment" rows="3" placeholder="Например: светлый фон, нужно 2 образа, важные детали..."></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="modal-submit" id="modalSubmitBtn">Подтвердить бронирование</button>
+            <p id="modalStatus"></p>
+        </form>
+    </div>
+</div>
+
+<script>
+const todayObj = new Date();
+const minDateStr = new Date(todayObj.getTime() - todayObj.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+document.getElementById("b_date").min = minDateStr;
+
+document.getElementById("pkgSearch").addEventListener("input", function () {
+    const q = this.value.trim().toLowerCase();
+    document.querySelectorAll(".package-card").forEach(card => {
+        const hay = card.getAttribute("data-title") || "";
+        card.style.display = hay.includes(q) ? "flex" : "none";
+    });
+});
+
+function openCatalogBooking(btn) {
+    const token = localStorage.getItem("access_token");
+    if (!token) {
+        window.showToast("Войдите в аккаунт, чтобы оформить бронь");
+        setTimeout(() => { window.location.href = "/login"; }, 700);
+        return;
+    }
+
+    const catId = btn.getAttribute("data-category-id");
+    const srvTitle = btn.getAttribute("data-service-title") || "Забронировать съёмку";
+    document.getElementById("modalTitle").textContent = srvTitle;
+    if (catId) {
+        document.getElementById("b_category_id").value = catId;
+    }
+    document.getElementById("modalStatus").textContent = "";
+    const modal = document.getElementById("catalogBookingModal");
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+}
+
+function closeCatalogBooking() {
+    const modal = document.getElementById("catalogBookingModal");
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+}
+
+document.getElementById("catalogBookingModal").addEventListener("click", function (e) {
+    if (e.target === this) {
+        closeCatalogBooking();
+    }
+});
+
+document.getElementById("catalogBookingForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const token = localStorage.getItem("access_token");
+    const statusEl = document.getElementById("modalStatus");
+    const submitBtn = document.getElementById("modalSubmitBtn");
+
+    if (!token) {
+        window.location.href = "/login";
+        return;
+    }
+
+    const firstName = document.getElementById("b_first_name").value.trim();
+    const lastName = document.getElementById("b_last_name").value.trim();
+    const fullName = `${firstName} ${lastName}`.trim();
+    const styleVal = document.getElementById("b_style").value;
+    const peopleVal = document.getElementById("b_people").value;
+    const rawComment = document.getElementById("b_comment").value.trim();
+
+    const extraNotes = [];
+    if (styleVal) extraNotes.push(`Фон/атмосфера: ${styleVal}`);
+    if (peopleVal) extraNotes.push(`Участников: ${peopleVal}`);
+    if (rawComment) extraNotes.push(rawComment);
+
+    const payload = {
+        category_id: Number(document.getElementById("b_category_id").value),
+        full_name: fullName,
+        phone: document.getElementById("b_phone").value.trim(),
+        city: document.getElementById("b_city").value.trim(),
+        address: document.getElementById("b_address").value.trim(),
+        booking_date: `${document.getElementById("b_date").value}T${document.getElementById("b_time").value}:00`,
+        comment: extraNotes.join(" | ")
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Отправка заявки...";
+    statusEl.textContent = "";
+
+    try {
+        const res = await fetch("/bookings/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok) {
+            statusEl.style.color = "#15803d";
+            statusEl.textContent = "Заявка оформлена! Посмотреть её можно в разделе «Мои бронирования».";
+            window.showToast("Бронирование успешно создано ✓");
+            setTimeout(() => {
+                closeCatalogBooking();
+                this.reset();
+            }, 1200);
+        } else {
+            statusEl.style.color = "#dc2626";
+            statusEl.textContent = data.detail || "Проверьте заполненные поля.";
+        }
+    } catch (_) {
+        statusEl.style.color = "#dc2626";
+        statusEl.textContent = "Ошибка соединения с сервером.";
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Подтвердить бронирование";
+    }
+});
+
+(function() {
+    const prepData = {
+        studio: [
+            { title: "Одежда и цвета", items: ["Однотонные ткани без крупных логотипов", "Молочные, бежевые, графитовые или глубокие тона", "Возьмите 1–2 сменных образа и чистую сменную обувь"] },
+            { title: "Свет и студия", items: ["Приезжайте на 10–15 минут раньше начала слота", "Продумайте светлый или тёмный студийный фон заранее", "Избегайте слишком мелкой «рябящей» полоски"] },
+            { title: "Настроение", items: ["Фотограф подскажет положение рук, корпуса и взгляд", "Не переживайте за опыт — кадры строятся от живых реакций", "Включим подходящую музыку для лёгкой атмосферы"] }
+        ],
+        walk: [
+            { title: "Одежда и обувь", items: ["Удобная обувь, в которой комфортно пройтись по локации", "Многослойность: жакет, тренч или кардиган легко меняют кадр", "Сочетаемые пастельные или природные оттенки"] },
+            { title: "Погода и свет", items: ["Лучшее время — утренний мягкий свет или закатный час", "Возьмите зонт, солнцезащитные очки или плед при необходимости", "Запасной вариант локации на случай ветра или дождя"] },
+            { title: "Живые кадры", items: ["Больше движения: прогулка, взгляд в сторону, смех", "Минимум лишних вещей в руках и карманах", "Сфокусируемся на естественных эмоциях без скованности"] }
+        ],
+        family: [
+            { title: "Единый стиль семьи", items: ["Подберите 2–3 гармоничных цвета для всех участников", "Одежда должна быть свободной и не сковывать движения", "Для детей возьмите запасной комплект одежды и перекус"] },
+            { title: "Тайминг и локация", items: ["Планируйте съёмку на часы бодрости детей и гостей", "Для свадьбы и ұзату выделите отдельный блок на пары/семью", "Заранее отметьте важные памятные детали и традиции"] },
+            { title: "Тёплая атмосфера", items: ["Не заставляйте детей «смотреть в камеру по команде»", "Обнимайтесь, разговаривайте и играйте как дома", "Самые ценные кадры рождаются между постановочными сценами"] }
+        ]
+    };
+
+    const prepGrid = document.getElementById("prepDynamicGrid");
+    const prepBtns = document.querySelectorAll("#prepModeTabs .prep-mode-btn");
+    function renderPrep(mode) {
+        if (!prepGrid) return;
+        const cols = prepData[mode] || prepData.studio;
+        prepGrid.innerHTML = cols.map(c => `
+            <div class="prep-card">
+                <h3>${c.title}</h3>
+                <ul>${c.items.map(i => `<li>${i}</li>`).join("")}</ul>
+            </div>
+        `).join("");
+    }
+    prepBtns.forEach(btn => {
+        btn.addEventListener("click", function() {
+            prepBtns.forEach(b => b.classList.remove("active"));
+            this.classList.add("active");
+            renderPrep(this.dataset.mode);
+        });
+    });
+    renderPrep("studio");
+
+    const catSel = document.getElementById("calcCategory");
+    const hrsSel = document.getElementById("calcHours");
+    const locSel = document.getElementById("calcLocation");
+    const summaryEl = document.getElementById("calcSummaryText");
+    const totalEl = document.getElementById("calcTotalPrice");
+
+    function recalcShoot() {
+        if (!catSel || !hrsSel || !locSel || !summaryEl || !totalEl) return;
+        const base = Number(catSel.selectedOptions[0]?.dataset.base || 18000);
+        const mult = Number(hrsSel.selectedOptions[0]?.dataset.mult || 1);
+        const locAdd = Number(locSel.selectedOptions[0]?.dataset.add || 0);
+        const addons = Array.from(document.querySelectorAll(".calc-addon-cb:checked"));
+        const addonsSum = addons.reduce((acc, cb) => acc + Number(cb.dataset.price || 0), 0);
+        const total = Math.round(base * mult + locAdd + addonsSum);
+
+        const parts = [
+            catSel.value,
+            hrsSel.selectedOptions[0].textContent,
+            locSel.value
+        ];
+        if (addons.length) {
+            parts.push("Опции: " + addons.map(cb => cb.dataset.label).join(", "));
+        }
+        summaryEl.textContent = parts.join(" • ");
+        totalEl.textContent = total.toLocaleString("ru-RU") + " ₸";
+    }
+
+    [catSel, hrsSel, locSel].forEach(el => {
+        if (el) el.addEventListener("change", recalcShoot);
+    });
+    document.querySelectorAll(".calc-addon-cb").forEach(cb => {
+        cb.addEventListener("change", recalcShoot);
+    });
+    recalcShoot();
+
+    window.applyCalculatorToBooking = function() {
+        if (window.setBookingModalMode) window.setBookingModalMode(false);
+        const token = localStorage.getItem("access_token");
+        if (!token) {
+            window.showToast("Войдите в аккаунт, чтобы оформить бронь");
+            setTimeout(() => { window.location.href = "/login"; }, 700);
+            return;
+        }
+        const summary = summaryEl ? summaryEl.textContent : "";
+        const price = totalEl ? totalEl.textContent : "";
+        document.getElementById("modalTitle").textContent = "Расчёт съёмки (" + price + ")";
+        const commentEl = document.getElementById("b_comment");
+        if (commentEl) {
+            commentEl.value = summary + " | Ориентировочно: " + price;
+        }
+        document.getElementById("modalStatus").textContent = "";
+        const modal = document.getElementById("catalogBookingModal");
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+    };
+
+    let selectedGiftTitle = "Сертификат «Индивидуальный портрет»";
+    window.selectGiftCard = function(el) {
+        document.querySelectorAll("#giftOptionsList .gift-option-card").forEach(c => c.classList.remove("active"));
+        el.classList.add("active");
+        selectedGiftTitle = el.dataset.title || selectedGiftTitle;
+    };
+
+    
+    // Toggle extra shoot-only fields when modal is opened for a gift certificate vs regular shoot
+    window.setBookingModalMode = function(isCert) {
+        const modal = document.getElementById("catalogBookingModal");
+        if (!modal) return;
+        const shootOnlySelectors = ["#b_participants", "#b_mood", "#b_category_id", "#b_date", "#b_time"];
+        shootOnlySelectors.forEach(sel => {
+            const el = modal.querySelector(sel);
+            const fieldWrap = el ? el.closest(".form-group, .modal-field, div") : null;
+            if (fieldWrap && fieldWrap.parentElement && fieldWrap.parentElement.tagName === "FORM") {
+                fieldWrap.style.display = isCert ? "none" : "";
+            }
+        });
+    };
+
+    window.openSelectedGiftCertificate = function() {
+        window.setBookingModalMode(true);
+        const token = localStorage.getItem("access_token");
+        if (!token) {
+            window.showToast("Войдите в аккаунт, чтобы оформить сертификат");
+            setTimeout(() => { window.location.href = "/login"; }, 700);
+            return;
+        }
+        document.getElementById("modalTitle").textContent = selectedGiftTitle;
+        const commentEl = document.getElementById("b_comment");
+        if (commentEl) {
+            commentEl.value = "Подарочный сертификат: " + selectedGiftTitle;
+        }
+        document.getElementById("modalStatus").textContent = "";
+        const modal = document.getElementById("catalogBookingModal");
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+    };
+})();
+
+
+(function() {
+    window.selectedGiftCertificate = window.selectedGiftCertificate || "Сертификат «Индивидуальный портрет»";
+    window.certDeliveryMode = window.certDeliveryMode || "Доставка";
+
+    window.selectGiftCard = function(el) {
+        if (!el) return;
+        document.querySelectorAll("#giftOptionsList .gift-option-card").forEach(c => c.classList.remove("active"));
+        el.classList.add("active");
+        window.selectedGiftCertificate = el.getAttribute("data-title") || el.textContent.trim();
+    };
+
+    function bindCertDeliveryButtons() {
+        const btns = document.querySelectorAll("#certDeliveryModeRow .cert-mode-btn");
+        btns.forEach(btn => {
+            btn.type = "button";
+            btn.addEventListener("click", function(ev) {
+                ev.preventDefault();
+                btns.forEach(b => b.classList.remove("active"));
+                this.classList.add("active");
+                window.certDeliveryMode = this.getAttribute("data-mode") || this.textContent.trim();
+                const addrEl = document.getElementById("certAddressInput");
+                if (addrEl) {
+                    addrEl.placeholder = window.certDeliveryMode.toLowerCase().includes("самовывоз")
+                        ? "Уточнение по самовывозу (например, студия или удобное время)"
+                        : "Адрес доставки (улица, дом, квартира)";
+                }
+            });
+        });
+    }
+    bindCertDeliveryButtons();
+
+    window.openSelectedGiftCertificate = function() {
+        const token = localStorage.getItem("access_token");
+        if (!token) {
+            if (typeof window.showToast === "function") {
+                window.showToast("Войдите в аккаунт, чтобы оформить сертификат");
+            }
+            setTimeout(() => { window.location.href = "/login"; }, 700);
+            return;
+        }
+
+        const certPhone = (document.getElementById("certPhoneInput")?.value || "").trim();
+        const certAddr = (document.getElementById("certAddressInput")?.value || "").trim();
+        const mode = window.certDeliveryMode || "Доставка";
+        const title = window.selectedGiftCertificate || "Подарочный сертификат на фотосессию";
+
+        const titleEl = document.getElementById("modalTitle");
+        if (titleEl) titleEl.textContent = title + " (" + mode + ")";
+
+        const catSel = document.getElementById("b_category_id");
+        if (catSel && !catSel.value && catSel.options.length > 1) {
+            catSel.selectedIndex = 1;
+        }
+
+        const phoneEl = document.getElementById("b_phone");
+        if (phoneEl && certPhone) phoneEl.value = certPhone;
+
+        const addrEl = document.getElementById("b_address");
+        if (addrEl) {
+            addrEl.value = certAddr || (mode.toLowerCase().includes("самовывоз") ? "Самовывоз (студия PhotoBook)" : "Доставка по адресу");
+        }
+
+        const dateEl = document.getElementById("b_date");
+        if (dateEl && !dateEl.value) {
+            const d = new Date();
+            d.setDate(d.getDate() + 1);
+            const localIso = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+            dateEl.value = localIso;
+        }
+
+        const timeEl = document.getElementById("b_time");
+        if (timeEl && !timeEl.value) {
+            timeEl.value = "12:00";
+        }
+
+        const commentEl = document.getElementById("b_comment");
+        if (commentEl) {
+            commentEl.value = [
+                "Подарочный сертификат: " + title,
+                "Способ получения: " + mode,
+                certPhone ? ("Телефон: " + certPhone) : "",
+                certAddr ? ("Адрес/детали: " + certAddr) : ""
+            ].filter(Boolean).join(" | ");
+        }
+
+        const statusEl = document.getElementById("modalStatus");
+        if (statusEl) statusEl.textContent = "";
+
+        const modal = document.getElementById("catalogBookingModal");
+        if (modal) {
+            modal.classList.add("open");
+            modal.setAttribute("aria-hidden", "false");
+        }
+    };
+
+    // Ensure booking form always sends valid category_id and booking_date so admin receives the request cleanly
+    const bookingForm = document.getElementById("catalogBookingForm");
+    if (bookingForm && !bookingForm.dataset.certEnhanced) {
+        bookingForm.dataset.certEnhanced = "1";
+        bookingForm.addEventListener("submit", function() {
+            const catSel = document.getElementById("b_category_id");
+            if (catSel && !catSel.value && catSel.options.length > 1) {
+                catSel.selectedIndex = 1;
+            }
+            const dateEl = document.getElementById("b_date");
+            if (dateEl && !dateEl.value) {
+                const d = new Date();
+                d.setDate(d.getDate() + 1);
+                dateEl.value = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+            }
+            const timeEl = document.getElementById("b_time");
+            if (timeEl && !timeEl.value) {
+                timeEl.value = "12:00";
+            }
+            const firstEl = document.getElementById("b_first_name");
+            if (firstEl && !firstEl.value.trim()) firstEl.value = "Клиент";
+            const lastEl = document.getElementById("b_last_name");
+            if (lastEl && !lastEl.value.trim()) lastEl.value = "Сертификат";
+            const cityEl = document.getElementById("b_city");
+            if (cityEl && !cityEl.value.trim()) cityEl.value = "Кокшетау";
+        }, true);
+    }
+})();
+
+
+    async function syncCalculatorFromAdmin() {
+        try {
+            const res = await fetch("/admin/calculator-config");
+            if (!res.ok) return;
+            const cfg = await res.json();
+            const cSel = document.getElementById("calcCategory");
+            const hSel = document.getElementById("calcHours");
+            const lSel = document.getElementById("calcLocation");
+            const pSel = document.getElementById("calcPlanHint");
+
+            if (cSel && Array.isArray(cfg.categories) && cfg.categories.length) {
+                cSel.innerHTML = cfg.categories.map(c =>
+                    `<option value="${c.name}" data-base="${Number(c.base_price) || 0}">${c.name}</option>`
+                ).join("");
+            }
+            if (hSel && Array.isArray(cfg.durations) && cfg.durations.length) {
+                hSel.innerHTML = cfg.durations.map(d =>
+                    `<option value="${d.hours || 1}" data-mult="${Number(d.multiplier) || 1}">${d.label}</option>`
+                ).join("");
+            }
+            if (lSel && Array.isArray(cfg.locations) && cfg.locations.length) {
+                lSel.innerHTML = cfg.locations.map(l => {
+                    const extra = Number(l.extra_price) || 0;
+                    const suffix = extra > 0 ? ` (+${extra.toLocaleString("ru-RU")} ₸)` : " (0 ₸)";
+                    return `<option value="${l.name}" data-add="${extra}">${l.name}${suffix}</option>`;
+                }).join("");
+            }
+            if (pSel && Array.isArray(cfg.delivery_formats) && cfg.delivery_formats.length) {
+                pSel.innerHTML = cfg.delivery_formats.map(f => {
+                    const extra = Number(f.extra_price) || 0;
+                    const suffix = extra > 0 ? ` (+${extra.toLocaleString("ru-RU")} ₸)` : "";
+                    return `<option value="${f.name}" data-add="${extra}">${f.name}${suffix}</option>`;
+                }).join("");
+            }
+
+            if (typeof recalcShoot === "function") {
+                recalcShoot();
+            }
+        } catch (_) {}
+    }
+    syncCalculatorFromAdmin();
+
+</script>
+{% endblock %}

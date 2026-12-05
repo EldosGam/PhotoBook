@@ -1,0 +1,1604 @@
+{% extends "base.html" %}
+
+{% block title %}Админ-панель — PhotoBook{% endblock %}
+
+{% block content %}
+<style>
+.admin-section {
+    background: radial-gradient(circle at top right, #efe6d8 0%, #f6f2ec 58%);
+    min-height: 82vh;
+    padding: 52px 22px 80px;
+}
+
+.admin-container {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.admin-label {
+    display: inline-block;
+    color: #8e612b;
+    background: #faf3e8;
+    border: 1px solid #ead9be;
+    padding: 5px 13px;
+    border-radius: 999px;
+    letter-spacing: 2.5px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.admin-title {
+    font-size: 36px;
+    color: #221d19;
+    margin: 14px 0 8px;
+    line-height: 1.2;
+}
+
+.admin-subtitle {
+    color: #6c635b;
+    margin-bottom: 26px;
+    font-size: 15px;
+}
+
+.admin-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    background: #ffffff;
+    padding: 8px;
+    border-radius: 999px;
+    border: 1px solid #e6dfd5;
+    box-shadow: 0 8px 24px rgba(34, 29, 25, 0.04);
+}
+
+.admin-tab-btn {
+    border: none;
+    background: transparent;
+    color: #221d19;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.admin-tab-btn:hover {
+    background: #f5efe6;
+}
+
+.admin-tab-btn.active {
+    background: #221d19;
+    color: #ffffff;
+}
+
+.admin-panel {
+    display: none;
+}
+
+.admin-panel.active {
+    display: block;
+}
+
+.admin-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.admin-list-heading h2 {
+    font-size: 24px;
+    color: #221d19;
+}
+
+.admin-list-heading p {
+    color: #6c635b;
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+.refresh-btn {
+    background: #221d19;
+    color: #ffffff;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.refresh-btn:hover {
+    background: #b58245;
+}
+
+.booking-admin-card {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 22px;
+    margin-bottom: 20px;
+    border: 1px solid #e6dfd5;
+    box-shadow: 0 10px 30px rgba(34, 29, 25, 0.05);
+}
+
+.booking-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #efe9e0;
+}
+
+.booking-card-top h3 {
+    font-size: 21px;
+    color: #221d19;
+}
+
+.status-badge {
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.status-pending {
+    background: #fef6e7;
+    color: #b4690e;
+    border: 1px solid #f7dfad;
+}
+
+.status-confirmed {
+    background: #ecfdf3;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.status-cancelled {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.status-completed {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+.booking-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding: 22px 0;
+}
+
+.info-item {
+    padding: 15px 17px;
+    background: #faf8f5;
+    border-radius: 14px;
+    border: 1px solid #f0eae1;
+    min-width: 0;
+}
+
+.info-item span {
+    display: block;
+    font-size: 11px;
+    color: #7d7369;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.info-item strong {
+    color: #221d19;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.phone-item {
+    background: #faf3e8;
+    border-color: #ead9be;
+}
+
+.phone-item strong {
+    font-size: 17px;
+    color: #8e612b;
+}
+
+.phone-item a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.booking-comment {
+    padding: 16px 18px;
+    background: #faf8f5;
+    border-left: 3px solid #b58245;
+    border-radius: 12px;
+    color: #4f4841;
+    margin-bottom: 18px;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 16px;
+    border-top: 1px solid #efe9e0;
+}
+
+.confirm-btn {
+    border: none;
+    background: #15803d;
+    color: #ffffff;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.reject-btn {
+    border: none;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-grid-2 {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.editor-card {
+    background: #ffffff;
+    border: 1px solid #e6dfd5;
+    border-radius: 22px;
+    padding: 26px;
+    box-shadow: 0 10px 30px rgba(34, 29, 25, 0.05);
+}
+
+.editor-card h3 {
+    font-size: 20px;
+    color: #221d19;
+    margin-bottom: 6px;
+}
+
+.editor-card > p {
+    font-size: 13px;
+    color: #6c635b;
+    margin-bottom: 18px;
+}
+
+.editor-form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.editor-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.editor-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #221d19;
+}
+
+.editor-field input,
+.editor-field select,
+.editor-field textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid #ddd4c7;
+    background: #faf8f5;
+    font-size: 14px;
+    color: #221d19;
+    font-family: inherit;
+}
+
+.editor-field input:focus,
+.editor-field select:focus,
+.editor-field textarea:focus {
+    outline: none;
+    border-color: #b58245;
+    background: #ffffff;
+}
+
+.editor-btns {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+}
+
+.btn-save-item {
+    flex: 1;
+    border: none;
+    background: #221d19;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-save-item:hover {
+    background: #b58245;
+}
+
+.btn-reset-item {
+    border: 1px solid #ddd4c7;
+    background: #ffffff;
+    color: #221d19;
+    padding: 12px 16px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.items-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.catalog-manage-card {
+    background: #ffffff;
+    border: 1px solid #e6dfd5;
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: 0 8px 24px rgba(34, 29, 25, 0.04);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.catalog-manage-card h4 {
+    font-size: 18px;
+    color: #221d19;
+    margin-bottom: 4px;
+}
+
+.catalog-manage-card p {
+    font-size: 13px;
+    color: #6c635b;
+}
+
+.badge-cat-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #8e612b;
+    background: #faf3e8;
+    border: 1px solid #ead9be;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+}
+
+.card-manage-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-edit-sm {
+    border: 1px solid #d6cbbd;
+    background: #faf8f5;
+    color: #221d19;
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-edit-sm:hover {
+    border-color: #b58245;
+    color: #8e612b;
+}
+
+.btn-del-sm {
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-empty {
+    background: #ffffff;
+    padding: 54px 20px;
+    text-align: center;
+    border-radius: 20px;
+    border: 1px solid #e6dfd5;
+    color: #6c635b;
+}
+
+.admin-message {
+    margin-bottom: 18px;
+    color: #15803d;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .admin-grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .booking-info {
+        grid-template-columns: 1fr;
+    }
+    .admin-tabs {
+        border-radius: 20px;
+    }
+    .admin-title {
+        font-size: 28px;
+    }
+}
+
+.cat-photo-preview-box {
+    margin-top: 8px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #e2d9cb;
+    background: #faf8f5;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+}
+
+.cat-photo-preview-box img {
+    width: 84px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+    background: #eee7dc;
+}
+
+.cat-photo-preview-meta {
+    font-size: 12px;
+    color: #6c635b;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.cat-upload-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.cat-thumb-card {
+    width: 92px;
+    height: 68px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid #e6dfd5;
+    flex-shrink: 0;
+}
+
+.catalog-manage-left {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    flex: 1;
+    min-width: 240px;
+}
+
+
+.calc-editor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+.calc-editor-card {
+    background: #faf8f5;
+    border: 1px solid #e7dfd3;
+    border-radius: 16px;
+    padding: 18px;
+}
+.calc-editor-card h3 {
+    margin: 0 0 12px;
+    font-size: 17px;
+    color: #231f1c;
+}
+.calc-row-item {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr auto;
+    gap: 8px;
+    margin-bottom: 8px;
+    align-items: center;
+}
+.calc-row-item input {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #d7cec0;
+    background: #ffffff;
+    font-size: 13px;
+}
+.calc-add-row-btn {
+    margin-top: 6px;
+    border: 1px solid #c9beae;
+    background: #ffffff;
+    color: #231f1c;
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+@media(max-width: 900px) {
+    .calc-editor-grid { grid-template-columns: 1fr; }
+}
+
+
+/* Polished Admin Controls & Category Form */
+.admin-tab-btn {
+    transition: all 0.2s ease;
+    border-radius: 999px;
+}
+.admin-tab-btn:hover {
+    transform: translateY(-1px);
+}
+.btn-save-cat, .btn-edit-sm, .btn-del-sm, .calc-add-row-btn, .refresh-btn {
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    transition: all 0.2s ease;
+}
+.btn-save-cat:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(180, 131, 70, 0.28);
+}
+#panel-categories, #panel-categories * {
+    pointer-events: auto;
+}
+
+</style>
+
+<section class="admin-section">
+    <div class="admin-container">
+        <span class="admin-label">PHOTOBOOK STUDIO ADMIN</span>
+        <h1 class="admin-title">Управление студией и каталогом</h1>
+        <p class="admin-subtitle">
+            Управляйте заявками клиентов, редактируйте категории каталога и добавляйте новые форматы фотосессий.
+        </p>
+
+        <div class="admin-tabs" id="adminTabs">
+            <button type="button" class="admin-tab-btn active" data-tab="bookings">Заявки клиентов</button>
+            <button type="button" class="admin-tab-btn" data-tab="categories">Категории каталога</button>
+            <button type="button" class="admin-tab-btn" data-tab="formats">Форматы фотосессий</button>
+            <button type="button" class="admin-tab-btn" data-tab="calculator">Калькулятор</button>
+            <button type="button" class="admin-tab-btn" data-tab="reviews">Отзывы</button>
+            <button type="button" class="admin-tab-btn" id="adminBackupBtn">💾 Бэкап БД и фото</button>
+                                            </div>
+
+        <p id="adminMessage" class="admin-message"></p>
+
+        <!-- TAB 1: BOOKINGS -->
+        <div class="admin-panel active" id="panel-bookings">
+            <div class="admin-list-heading">
+                <div>
+                    <h2>Заявки клиентов</h2>
+                    <p>Контактные данные, адрес, дата/время и пожелания клиентов</p>
+                </div>
+                <button class="refresh-btn" onclick="loadBookings()">↻ Обновить</button>
+            </div>
+
+            <div id="bookingsList">
+                <div class="admin-empty">Загрузка заявок...</div>
+            </div>
+        </div>
+
+        <!-- TAB 2: CATEGORIES -->
+        <div class="admin-panel" id="panel-categories">
+            <div class="admin-list-heading">
+                <div>
+                    <h2>Категории в каталоге</h2>
+                    <p>Добавляйте новые категории или редактируйте названия и описания существующих</p>
+                </div>
+                <button class="refresh-btn" onclick="loadCatalogManagement()">↻ Обновить</button>
+            </div>
+
+            <div class="admin-grid-2">
+                <div class="editor-card">
+                    <h3 id="catFormTitle">Добавить категорию</h3>
+                    <p id="catFormDesc">Новая категория сразу появится в каталоге и форме бронирования</p>
+
+                    <form id="categoryForm" class="editor-form">
+                        <input type="hidden" id="cat_id">
+                        <div class="editor-field">
+                            <label for="cat_name">Название категории *</label>
+                            <input type="text" id="cat_name" placeholder="Например, Love Story / Студия" minlength="2" maxlength="100" required>
+                        </div>
+                        <div class="editor-field">
+                            <label for="cat_description">Описание</label>
+                            <textarea id="cat_description" rows="3" placeholder="Краткое описание направления съёмки..."></textarea>
+                        </div>
+                        <div class="editor-field">
+                            <label for="cat_image_file">Фото категории (загрузить файл)</label>
+                            <div class="cat-upload-row">
+                                <input type="file" id="cat_image_file" accept="image/*">
+                                <button type="button" class="btn-edit-sm" id="catUploadBtn">Загрузить фото</button>
+                            </div>
+                        </div>
+                        <div class="editor-field">
+                            <label for="cat_image">Или ссылка / путь к фото</label>
+                            <input type="text" id="cat_image" placeholder="/static/images/categories/portrait.jpg или https://...">
+                        </div>
+                        <div class="cat-photo-preview-box">
+                            <img id="catPhotoPreviewImg" src="/static/images/categories/portrait.jpg" alt="Превью фото категории">
+                            <div class="cat-photo-preview-meta" id="catPhotoPreviewText">Превью обложки категории в каталоге</div>
+                        </div>
+                        <div class="editor-btns">
+                            <button type="submit" class="btn-save-item" id="catSaveBtn">Сохранить категорию</button>
+                            <button type="button" class="btn-reset-item" onclick="resetCategoryForm()">Очистить</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="items-stack" id="categoriesManageList">
+                    <div class="admin-empty">Загрузка категорий...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: SHOOTING FORMATS (SERVICES) -->
+        <div class="admin-panel" id="panel-formats">
+            <div class="admin-list-heading">
+                <div>
+                    <h2>Форматы фотосессий</h2>
+                    <p>Добавляйте и редактируйте форматы съёмок, длительность и описание в каталоге</p>
+                </div>
+                <button class="refresh-btn" onclick="loadCatalogManagement()">↻ Обновить</button>
+            </div>
+
+            <div class="admin-grid-2">
+                <div class="editor-card">
+                    <h3 id="fmtFormTitle">Добавить формат фотосессии</h3>
+                    <p id="fmtFormDesc">Формат отобразится в разделе «Форматы фотосессий» на странице каталога</p>
+
+                    <form id="formatForm" class="editor-form">
+                        <input type="hidden" id="fmt_id">
+                        <div class="editor-field">
+                            <label for="fmt_title">Название формата *</label>
+                            <input type="text" id="fmt_title" placeholder="Например, Съёмка на светлом циклорамном фоне" minlength="2" maxlength="150" required>
+                        </div>
+                        <div class="editor-field">
+                            <label for="fmt_category_id">Категория *</label>
+                            <select id="fmt_category_id" required>
+                                <option value="">Выберите категорию</option>
+                            </select>
+                        </div>
+                        <div class="editor-field">
+                            <label for="fmt_duration">Примерная длительность (часов) *</label>
+                            <input type="number" id="fmt_duration" min="1" max="48" value="1" required>
+                        </div>
+                        <div class="editor-field">
+                            <label for="fmt_description">Описание формата</label>
+                            <textarea id="fmt_description" rows="3" placeholder="Что входит в формат: светлый фон, помощь с позированием, ретушь..."></textarea>
+                        </div>
+                        <div class="editor-btns">
+                            <button type="submit" class="btn-save-item" id="fmtSaveBtn">Сохранить формат</button>
+                            <button type="button" class="btn-reset-item" onclick="resetFormatForm()">Очистить</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="items-stack" id="formatsManageList">
+                    <div class="admin-empty">Загрузка форматов фотосессий...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: REVIEWS MODERATION -->
+        
+        <!-- TAB: CALCULATOR EDITOR -->
+        <div class="admin-panel" id="panel-calculator">
+            <div class="admin-list-heading">
+                <div>
+                    <h2>Настройка калькулятора фотосессии</h2>
+                    <p>Изменяйте цены и названия или добавляйте новые типы категорий, длительности, локации и форматы передачи</p>
+                </div>
+                <button type="button" class="btn-save-cat" id="saveCalcConfigBtn">Сохранить калькулятор</button>
+            </div>
+
+            <div class="calc-editor-grid">
+                <div class="calc-editor-card">
+                    <h3>Категория и базовая цена (₸)</h3>
+                    <div id="calcCatEditorList"></div>
+                    <button type="button" class="calc-add-row-btn" onclick="addCalcRow('cat')">+ Добавить категорию</button>
+                </div>
+
+                <div class="calc-editor-card">
+                    <h3>Длительность и множитель</h3>
+                    <div id="calcDurEditorList"></div>
+                    <button type="button" class="calc-add-row-btn" onclick="addCalcRow('dur')">+ Добавить длительность</button>
+                </div>
+
+                <div class="calc-editor-card">
+                    <h3>Локация и доплата (₸)</h3>
+                    <div id="calcLocEditorList"></div>
+                    <button type="button" class="calc-add-row-btn" onclick="addCalcRow('loc')">+ Добавить локацию</button>
+                </div>
+
+                <div class="calc-editor-card">
+                    <h3>Формат передачи и доплата (₸)</h3>
+                    <div id="calcFmtEditorList"></div>
+                    <button type="button" class="calc-add-row-btn" onclick="addCalcRow('fmt')">+ Добавить формат передачи</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-panel" id="panel-reviews">
+            <div class="admin-list-heading">
+                <div>
+                    <h2>Модерация отзывов</h2>
+                    <p>Просматривайте отзывы с главной страницы и удаляйте нежелательные публикации</p>
+                </div>
+                <button class="refresh-btn" onclick="loadReviewsManagement()">↻ Обновить</button>
+            </div>
+            <div class="items-stack" id="reviewsManageList">
+                <div class="admin-empty">Загрузка отзывов...</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", async function() {
+    const token = localStorage.getItem("access_token");
+    const message = document.getElementById("adminMessage");
+    const container = document.getElementById("bookingsList");
+
+    if (!token) {
+        window.location.href = "/login";
+        return;
+    }
+
+    const headers = {
+        "Authorization": "Bearer " + token,
+        "Content-Type": "application/json"
+    };
+
+    let categoriesCache = [];
+    let formatsCache = [];
+
+    function safe(value) {
+        return String(value ?? "Не указано").replace(
+            /[&<>"']/g,
+            c => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[c]
+        );
+    }
+
+    function showNotice(text, isError = false) {
+        message.style.color = isError ? "#b91c1c" : "#15803d";
+        message.textContent = text;
+    }
+
+    // Tabs switching
+    document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+        btn.addEventListener("click", function() {
+            document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active"));
+            this.classList.add("active");
+            const tab = this.dataset.tab;
+            document.getElementById("panel-" + tab).classList.add("active");
+            if (tab === "categories" || tab === "formats") {
+                loadCatalogManagement();
+            } else if (tab === "calculator") {
+                loadCalculatorEditor();
+            } else if (tab === "reviews") {
+                loadReviewsManagement();
+            } else {
+                loadBookings();
+            }
+        });
+    });
+
+    const statusNames = {
+        pending: "Ожидает подтверждения",
+        confirmed: "Подтверждено",
+        completed: "Завершено",
+        cancelled: "Отклонено"
+    };
+
+    async function loadBookings() {
+        container.innerHTML = '<div class="admin-empty">Загрузка заявок...</div>';
+        try {
+            const response = await fetch("/admin/bookings", { headers });
+            const bookings = await response.json();
+            if (!response.ok) {
+                throw new Error(bookings.detail || "Ошибка загрузки");
+            }
+            container.innerHTML = "";
+            if (!bookings.length) {
+                container.innerHTML = `
+                    <div class="admin-empty">
+                        <h2>Пока нет заявок</h2>
+                        <p>Когда клиент забронирует фотосессию, заявка появится здесь.</p>
+                    </div>
+                `;
+                return;
+            }
+            bookings.forEach(booking => {
+                const status = booking.status || "pending";
+                const date = booking.booking_date
+                    ? new Date(booking.booking_date).toLocaleString("ru-RU")
+                    : "Не указана";
+                const card = document.createElement("div");
+                card.className = "booking-admin-card";
+                card.innerHTML = `
+                    <div class="booking-card-top">
+                        <h3>Заявка №${safe(booking.id)}</h3>
+                        <span class="status-badge status-${safe(status)}">${safe(statusNames[status] || status)}</span>
+                    </div>
+                    <div class="booking-info">
+                        <div class="info-item">
+                            <span>ИМЯ КЛИЕНТА</span>
+                            <strong>${safe(booking.full_name)}</strong>
+                        </div>
+                        <div class="info-item">
+                            <span>ЭЛЕКТРОННАЯ ПОЧТА</span>
+                            <strong>${safe(booking.email)}</strong>
+                        </div>
+                        <div class="info-item phone-item">
+                            <span>НОМЕР ТЕЛЕФОНА</span>
+                            <strong><a href="tel:${safe(booking.phone)}">${safe(booking.phone)}</a></strong>
+                        </div>
+                        <div class="info-item">
+                            <span>КАТЕГОРИЯ №</span>
+                            <strong>№${safe(booking.category_id)}</strong>
+                        </div>
+                        <div class="info-item">
+                            <span>ГОРОД</span>
+                            <strong>${safe(booking.city)}</strong>
+                        </div>
+                        <div class="info-item">
+                            <span>АДРЕС ФОТОСЕССИИ</span>
+                            <strong>${safe(booking.address)}</strong>
+                        </div>
+                        <div class="info-item">
+                            <span>ДАТА И ВРЕМЯ</span>
+                            <strong>${safe(date)}</strong>
+                        </div>
+                    </div>
+                    <div class="booking-comment">
+                        <b>Пожелания клиента:</b><br>
+                        ${safe(booking.comment || "Комментария нет")}
+                    </div>
+                    ${status === "pending" ? `
+                        <div class="admin-actions">
+                            <button class="confirm-btn" data-id="${safe(booking.id)}" data-status="confirmed">✓ Подтвердить заказ</button>
+                            <button class="reject-btn" data-id="${safe(booking.id)}" data-status="cancelled">✕ Отклонить заказ</button>
+                        </div>
+                    ` : ""}
+                `;
+                container.appendChild(card);
+            });
+        } catch (error) {
+            container.innerHTML = `<div class="admin-empty">Ошибка: ${safe(error.message)}</div>`;
+        }
+    }
+
+    function populateCategorySelect(selectedId = "") {
+        const sel = document.getElementById("fmt_category_id");
+        sel.innerHTML = '<option value="">Выберите категорию</option>';
+        categoriesCache.forEach(cat => {
+            const opt = document.createElement("option");
+            opt.value = cat.id;
+            opt.textContent = cat.name;
+            if (String(cat.id) === String(selectedId)) opt.selected = true;
+            sel.appendChild(opt);
+        });
+    }
+
+    function updateCategoryPhotoPreview() {
+        const imgInput = document.getElementById("cat_image");
+        const previewImg = document.getElementById("catPhotoPreviewImg");
+        const previewText = document.getElementById("catPhotoPreviewText");
+        if (!imgInput || !previewImg) return;
+        const val = imgInput.value.trim();
+        previewImg.src = val || "/static/images/categories/portrait.jpg";
+        if (previewText) {
+            previewText.textContent = val ? ("Фото: " + val) : "Используется фото по умолчанию (можно загрузить своё)";
+        }
+    }
+
+    document.getElementById("cat_image").addEventListener("input", updateCategoryPhotoPreview);
+
+    document.getElementById("catUploadBtn").addEventListener("click", async function() {
+        const fileInput = document.getElementById("cat_image_file");
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) {
+            showNotice("Сначала выберите файл изображения для категории", true);
+            return;
+        }
+        const formData = new FormData();
+        formData.append("file", file);
+        this.disabled = true;
+        this.textContent = "Загрузка...";
+        try {
+            const res = await fetch("/categories/upload-image", {
+                method: "POST",
+                headers: { "Authorization": "Bearer " + token },
+                body: formData
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || "Ошибка загрузки фото");
+            document.getElementById("cat_image").value = data.url;
+            updateCategoryPhotoPreview();
+            showNotice("Фото категории загружено! Нажмите «Сохранить категорию».");
+        } catch (err) {
+            showNotice(err.message, true);
+        } finally {
+            this.disabled = false;
+            this.textContent = "Загрузить фото";
+        }
+    });
+
+    document.getElementById("cat_image_file").addEventListener("change", async function() {
+        if (this.files && this.files[0]) {
+            document.getElementById("catUploadBtn").click();
+        }
+    });
+
+    function renderCategoriesList() {
+        const listEl = document.getElementById("categoriesManageList");
+        if (!categoriesCache.length) {
+            listEl.innerHTML = '<div class="admin-empty">Категорий пока нет. Добавьте первую слева.</div>';
+            return;
+        }
+        listEl.innerHTML = "";
+        categoriesCache.forEach(cat => {
+            const imgSrc = cat.image || "/static/images/categories/portrait.jpg";
+            const card = document.createElement("div");
+            card.className = "catalog-manage-card";
+            card.innerHTML = `
+                <div class="catalog-manage-left">
+                    <img class="cat-thumb-card" src="${safe(imgSrc)}" alt="${safe(cat.name)}">
+                    <div>
+                        <span class="badge-cat-pill">ID #${safe(cat.id)}</span>
+                        <h4>${safe(cat.name)}</h4>
+                        <p>${safe(cat.description || "Без описания")}</p>
+                    </div>
+                </div>
+                <div class="card-manage-actions">
+                    <button type="button" class="btn-edit-sm" onclick="editCategory(${cat.id})">Редактировать</button>
+                    <button type="button" class="btn-del-sm" onclick="deleteCategory(${cat.id})">Удалить</button>
+                </div>
+            `;
+            listEl.appendChild(card);
+        });
+    }
+
+    function renderFormatsList() {
+        const listEl = document.getElementById("formatsManageList");
+        const catNames = Object.fromEntries(categoriesCache.map(c => [c.id, c.name]));
+        if (!formatsCache.length) {
+            listEl.innerHTML = '<div class="admin-empty">Форматы фотосессий пока не добавлены.</div>';
+            return;
+        }
+        listEl.innerHTML = "";
+        formatsCache.forEach(fmt => {
+            const catTitle = catNames[fmt.category_id] || ("Категория #" + fmt.category_id);
+            const card = document.createElement("div");
+            card.className = "catalog-manage-card";
+            card.innerHTML = `
+                <div>
+                    <span class="badge-cat-pill">${safe(catTitle)} • ${safe(fmt.duration)} ч.</span>
+                    <h4>${safe(fmt.title)}</h4>
+                    <p>${safe(fmt.description || "Описание не указано")}</p>
+                </div>
+                <div class="card-manage-actions">
+                    <button type="button" class="btn-edit-sm" onclick="editFormat(${fmt.id})">Редактировать</button>
+                    <button type="button" class="btn-del-sm" onclick="deleteFormat(${fmt.id})">Удалить</button>
+                </div>
+            `;
+            listEl.appendChild(card);
+        });
+    }
+
+    async function loadCatalogManagement() {
+        try {
+            const [catRes, fmtRes] = await Promise.all([
+                fetch("/categories/"),
+                fetch("/services/?limit=100")
+            ]);
+            categoriesCache = await catRes.json();
+            formatsCache = await fmtRes.json();
+            populateCategorySelect(document.getElementById("fmt_category_id").value);
+            renderCategoriesList();
+            renderFormatsList();
+        } catch (_) {
+            showNotice("Не удалось загрузить категории и форматы", true);
+        }
+    }
+
+    window.resetCategoryForm = function() {
+        document.getElementById("cat_id").value = "";
+        document.getElementById("cat_name").value = "";
+        document.getElementById("cat_description").value = "";
+        document.getElementById("cat_image").value = "";
+        document.getElementById("cat_image_file").value = "";
+        document.getElementById("catFormTitle").textContent = "Добавить категорию";
+        document.getElementById("catSaveBtn").textContent = "Сохранить категорию";
+        updateCategoryPhotoPreview();
+    };
+
+    window.editCategory = function(id) {
+        const cat = categoriesCache.find(c => c.id === id);
+        if (!cat) return;
+        document.getElementById("cat_id").value = cat.id;
+        document.getElementById("cat_name").value = cat.name;
+        document.getElementById("cat_description").value = cat.description || "";
+        document.getElementById("cat_image").value = cat.image || "";
+        document.getElementById("catFormTitle").textContent = "Редактировать категорию #" + cat.id;
+        document.getElementById("catSaveBtn").textContent = "Обновить категорию";
+        updateCategoryPhotoPreview();
+    };
+
+    window.deleteCategory = async function(id) {
+        if (!confirm("Удалить эту категорию из каталога?")) return;
+        try {
+            const res = await fetch(`/categories/${id}`, {
+                method: "DELETE",
+                headers
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || "Ошибка удаления");
+            showNotice("Категория удалена");
+            await loadCatalogManagement();
+        } catch (err) {
+            showNotice(err.message, true);
+        }
+    };
+
+    document.getElementById("categoryForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+        const id = document.getElementById("cat_id").value;
+        const fileInput = document.getElementById("cat_image_file");
+        let imageUrl = document.getElementById("cat_image").value.trim() || null;
+        if (!imageUrl && fileInput && fileInput.files && fileInput.files[0]) {
+            const fd = new FormData();
+            fd.append("file", fileInput.files[0]);
+            const upRes = await fetch("/categories/upload-image", {
+                method: "POST",
+                headers: { "Authorization": "Bearer " + token },
+                body: fd
+            });
+            const upData = await upRes.json();
+            if (!upRes.ok) {
+                showNotice(upData.detail || "Ошибка загрузки фото", true);
+                return;
+            }
+            imageUrl = upData.url;
+        }
+        const payload = {
+            name: document.getElementById("cat_name").value.trim(),
+            description: document.getElementById("cat_description").value.trim() || null,
+            image: imageUrl
+        };
+        try {
+            const url = id ? `/categories/${id}` : "/categories/";
+            const method = id ? "PUT" : "POST";
+            const res = await fetch(url, {
+                method,
+                headers,
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || "Ошибка сохранения категории");
+            showNotice(id ? "Категория обновлена!" : "Категория добавлена в каталог!");
+            window.resetCategoryForm();
+            await loadCatalogManagement();
+        } catch (err) {
+            showNotice(err.message, true);
+        }
+    });
+
+    window.resetFormatForm = function() {
+        document.getElementById("fmt_id").value = "";
+        document.getElementById("fmt_title").value = "";
+        document.getElementById("fmt_duration").value = "1";
+        document.getElementById("fmt_description").value = "";
+        document.getElementById("fmtFormTitle").textContent = "Добавить формат фотосессии";
+        document.getElementById("fmtSaveBtn").textContent = "Сохранить формат";
+    };
+
+    window.editFormat = function(id) {
+        const fmt = formatsCache.find(s => s.id === id);
+        if (!fmt) return;
+        document.getElementById("fmt_id").value = fmt.id;
+        document.getElementById("fmt_title").value = fmt.title;
+        populateCategorySelect(fmt.category_id);
+        document.getElementById("fmt_duration").value = fmt.duration || 1;
+        document.getElementById("fmt_description").value = fmt.description || "";
+        document.getElementById("fmtFormTitle").textContent = "Редактировать формат #" + fmt.id;
+        document.getElementById("fmtSaveBtn").textContent = "Обновить формат";
+    };
+
+    window.deleteFormat = async function(id) {
+        if (!confirm("Удалить этот формат фотосессии?")) return;
+        try {
+            const res = await fetch(`/services/${id}`, {
+                method: "DELETE",
+                headers
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || "Ошибка удаления формата");
+            showNotice("Формат фотосессии удалён");
+            await loadCatalogManagement();
+        } catch (err) {
+            showNotice(err.message, true);
+        }
+    };
+
+    document.getElementById("formatForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+        const id = document.getElementById("fmt_id").value;
+        const existing = id ? formatsCache.find(s => s.id === Number(id)) : null;
+        const payload = {
+            title: document.getElementById("fmt_title").value.trim(),
+            category_id: Number(document.getElementById("fmt_category_id").value),
+            duration: Number(document.getElementById("fmt_duration").value) || 1,
+            price: existing ? existing.price : 0.0,
+            image: existing ? existing.image : null,
+            description: document.getElementById("fmt_description").value.trim() || null
+        };
+        try {
+            const url = id ? `/services/${id}` : "/services/";
+            const method = id ? "PUT" : "POST";
+            const res = await fetch(url, {
+                method,
+                headers,
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || "Ошибка сохранения формата");
+            showNotice(id ? "Формат фотосессии обновлён!" : "Новый формат фотосессии добавлен!");
+            window.resetFormatForm();
+            await loadCatalogManagement();
+        } catch (err) {
+            showNotice(err.message, true);
+        }
+    });
+
+    window.loadBookings = loadBookings;
+    window.loadCatalogManagement = loadCatalogManagement;
+
+    try {
+        const userResponse = await fetch("/auth/me", { headers });
+        if (!userResponse.ok) {
+            localStorage.removeItem("access_token");
+            window.location.href = "/login";
+            return;
+        }
+        const user = await userResponse.json();
+        if (user.role !== "admin") {
+            container.innerHTML = `
+                <div class="admin-empty">
+                    Доступ запрещён. Эта страница предназначена только для администратора.
+                </div>
+            `;
+            return;
+        }
+        await loadBookings();
+    } catch (_) {
+        container.innerHTML = '<div class="admin-empty">Ошибка подключения к серверу.</div>';
+    }
+
+    container.addEventListener("click", async function(event) {
+        const button = event.target.closest("button[data-status]");
+        if (!button) return;
+        const id = button.dataset.id;
+        const status = button.dataset.status;
+        const answer = confirm(
+            status === "confirmed" ? "Подтвердить эту фотосессию?" : "Отклонить эту заявку?"
+        );
+        if (!answer) return;
+        button.disabled = true;
+        try {
+            const response = await fetch(`/admin/bookings/${id}/status?status=${status}`, {
+                method: "PUT",
+                headers
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.detail || "Ошибка обновления");
+            showNotice("Статус заявки успешно обновлён!");
+            await loadBookings();
+        } catch (error) {
+            showNotice(error.message, true);
+            button.disabled = false;
+        }
+    });
+});
+
+/* standalone_admin_fix_js */
+
+(function() {
+    function getAuthToken() {
+        return localStorage.getItem("access_token") || "";
+    }
+
+    
+    async function parseResponseSafe(res) {
+        const raw = await res.text();
+        let data = {};
+        try {
+            data = raw ? JSON.parse(raw) : {};
+        } catch (_) {
+            data = { detail: raw ? raw.slice(0, 180) : ("HTTP " + res.status) };
+        }
+        return data;
+    }
+
+    function notifyAdmin(msg, isErr) {
+        const box = document.getElementById("adminNotice");
+        if (box) {
+            box.textContent = msg;
+            box.className = "admin-notice" + (isErr ? " error" : "");
+            box.style.display = "block";
+        } else if (typeof window.showToast === "function") {
+            window.showToast(msg);
+        }
+    }
+
+    function escHtml(v) {
+        return String(v ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function rowTemplate(kind, a, b) {
+        if (kind === "cat") {
+            return `<div class="calc-row-item" data-kind="cat">
+                <input type="text" class="ce-name" value="${escHtml(a)}" placeholder="Название категории">
+                <input type="number" class="ce-val" value="${escHtml(b)}" placeholder="Цена, ₸">
+                <button type="button" class="btn-del-sm" onclick="this.parentElement.remove()">✕</button>
+            </div>`;
+        }
+        if (kind === "dur") {
+            return `<div class="calc-row-item" data-kind="dur">
+                <input type="text" class="ce-name" value="${escHtml(a)}" placeholder="Например: 4 часа">
+                <input type="number" step="0.1" class="ce-val" value="${escHtml(b)}" placeholder="Множитель (1.0)">
+                <button type="button" class="btn-del-sm" onclick="this.parentElement.remove()">✕</button>
+            </div>`;
+        }
+        if (kind === "loc") {
+            return `<div class="calc-row-item" data-kind="loc">
+                <input type="text" class="ce-name" value="${escHtml(a)}" placeholder="Название локации">
+                <input type="number" class="ce-val" value="${escHtml(b)}" placeholder="Доплата, ₸">
+                <button type="button" class="btn-del-sm" onclick="this.parentElement.remove()">✕</button>
+            </div>`;
+        }
+        return `<div class="calc-row-item" data-kind="fmt">
+            <input type="text" class="ce-name" value="${escHtml(a)}" placeholder="Формат передачи">
+            <input type="number" class="ce-val" value="${escHtml(b)}" placeholder="Доплата, ₸">
+            <button type="button" class="btn-del-sm" onclick="this.parentElement.remove()">✕</button>
+        </div>`;
+    }
+
+    window.addCalcRow = function(kind) {
+        const map = {
+            cat: "calcCatEditorList",
+            dur: "calcDurEditorList",
+            loc: "calcLocEditorList",
+            fmt: "calcFmtEditorList"
+        };
+        const el = document.getElementById(map[kind]);
+        if (el) {
+            el.insertAdjacentHTML("beforeend", rowTemplate(kind, "", kind === "dur" ? "1.0" : "0"));
+        }
+    };
+
+    window.loadCalculatorEditor = async function() {
+        try {
+            const res = await fetch("/admin/calculator-config");
+            const cfg = await res.json();
+            const catEl = document.getElementById("calcCatEditorList");
+            const durEl = document.getElementById("calcDurEditorList");
+            const locEl = document.getElementById("calcLocEditorList");
+            const fmtEl = document.getElementById("calcFmtEditorList");
+            if (catEl) catEl.innerHTML = (cfg.categories || []).map(x => rowTemplate("cat", x.name, x.base_price)).join("");
+            if (durEl) durEl.innerHTML = (cfg.durations || []).map(x => rowTemplate("dur", x.label, x.multiplier)).join("");
+            if (locEl) locEl.innerHTML = (cfg.locations || []).map(x => rowTemplate("loc", x.name, x.extra_price)).join("");
+            if (fmtEl) fmtEl.innerHTML = (cfg.delivery_formats || []).map(x => rowTemplate("fmt", x.name, x.extra_price)).join("");
+        } catch (err) {
+            notifyAdmin("Ошибка загрузки калькулятора: " + err.message, true);
+        }
+    };
+
+    window.loadReviewsManagement = async function() {
+        const listEl = document.getElementById("reviewsManageList");
+        if (!listEl) return;
+        listEl.innerHTML = '<div class="admin-empty">Загрузка отзывов...</div>';
+        try {
+            const res = await fetch("/reviews/");
+            const items = await res.json();
+            if (!res.ok) throw new Error(items.detail || "Ошибка загрузки отзывов");
+            if (!items.length) {
+                listEl.innerHTML = '<div class="admin-empty">Отзывов пока нет.</div>';
+                return;
+            }
+            listEl.innerHTML = "";
+            items.forEach(rev => {
+                const stars = "★".repeat(Number(rev.rating) || 5);
+                const photoHtml = rev.photo_url
+                    ? `<img class="cat-thumb-card" src="${escHtml(rev.photo_url)}" alt="Фото отзыва">`
+                    : "";
+                const card = document.createElement("div");
+                card.className = "catalog-manage-card";
+                card.innerHTML = `
+                    <div class="catalog-manage-left">
+                        ${photoHtml}
+                        <div>
+                            <span class="badge-cat-pill">${escHtml(rev.category_name || "Отзыв")} • ${stars}</span>
+                            <h4>${escHtml(rev.author_name || "Гость")}</h4>
+                            <p>${escHtml(rev.comment || "")}</p>
+                        </div>
+                    </div>
+                    <div class="card-manage-actions">
+                        <button type="button" class="btn-del-sm" onclick="deleteAdminReview(${rev.id})">Удалить</button>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+        } catch (err) {
+            listEl.innerHTML = `<div class="admin-empty">Ошибка: ${escHtml(err.message)}</div>`;
+        }
+    };
+
+    window.deleteAdminReview = async function(id) {
+        if (!confirm("Удалить этот отзыв с сайта?")) return;
+        try {
+            const res = await fetch(`/reviews/${id}`, {
+                method: "DELETE",
+                headers: { "Authorization": "Bearer " + getAuthToken() }
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || "Ошибка удаления");
+            notifyAdmin("Отзыв удалён");
+            await window.loadReviewsManagement();
+        } catch (err) {
+            notifyAdmin(err.message, true);
+        }
+    };
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const saveBtn = document.getElementById("saveCalcConfigBtn");
+        if (saveBtn && !saveBtn.dataset.bound) {
+            saveBtn.dataset.bound = "1";
+            saveBtn.addEventListener("click", async function() {
+                const collect = (containerId, mode) => {
+                    const rows = Array.from(document.querySelectorAll(`#${containerId} .calc-row-item`));
+                    return rows.map(r => {
+                        const name = (r.querySelector(".ce-name")?.value || "").trim();
+                        const rawVal = r.querySelector(".ce-val")?.value || "0";
+                        if (!name) return null;
+                        if (mode === "cat") return { name, base_price: Number(rawVal) || 0 };
+                        if (mode === "dur") return { label: name, hours: parseInt(name, 10) || 1, multiplier: Number(rawVal) || 1.0 };
+                        return { name, extra_price: Number(rawVal) || 0 };
+                    }).filter(Boolean);
+                };
+                const payload = {
+                    categories: collect("calcCatEditorList", "cat"),
+                    durations: collect("calcDurEditorList", "dur"),
+                    locations: collect("calcLocEditorList", "loc"),
+                    delivery_formats: collect("calcFmtEditorList", "fmt")
+                };
+                try {
+                    const res = await fetch("/admin/calculator-config", {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": "Bearer " + getAuthToken()
+                        },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await parseResponseSafe(res);
+                    if (!res.ok) throw new Error(data.detail || "Ошибка сохранения");
+                    notifyAdmin("Настройки калькулятора сохранены!");
+                } catch (err) {
+                    notifyAdmin(err.message, true);
+                }
+            });
+        }
+
+        const backupBtn = document.getElementById("adminBackupBtn");
+        if (backupBtn && !backupBtn.dataset.bound) {
+            backupBtn.dataset.bound = "1";
+            backupBtn.addEventListener("click", async function() {
+                backupBtn.disabled = true;
+                const prev = backupBtn.textContent;
+                backupBtn.textContent = "⏳ Сборка бэкапа...";
+                try {
+                    const res = await fetch("/admin/backup", {
+                        headers: { "Authorization": "Bearer " + getAuthToken() }
+                    });
+                    if (!res.ok) {
+                        const errData = await res.json().catch(() => ({}));
+                        throw new Error(errData.detail || "Ошибка создания бэкапа");
+                    }
+                    const blob = await res.blob();
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = "photobook_backup.zip";
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    URL.revokeObjectURL(url);
+                    notifyAdmin("Резервная копия базы и фото скачана!");
+                } catch (err) {
+                    notifyAdmin(err.message, true);
+                } finally {
+                    backupBtn.disabled = false;
+                    backupBtn.textContent = prev;
+                }
+            });
+        }
+    });
+})();
+
+
+/* category_btn_guard_js */
+
+(function() {
+    function getToken() {
+        return localStorage.getItem("access_token") || "";
+    }
+
+    function showAdminBanner(text, isError) {
+        const notice = document.getElementById("adminNotice");
+        if (notice) {
+            notice.textContent = text;
+            notice.className = "admin-notice" + (isError ? " error" : "");
+            notice.style.display = "block";
+        }
+        const msg = document.getElementById("adminMessage");
+        if (msg) {
+            msg.textContent = text;
+        }
+        if (typeof window.showToast === "function") {
+            window.showToast(text);
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const catForm = document.getElementById("categoryForm");
+        const saveBtn = document.getElementById("catSaveBtn");
+
+        if (catForm && !catForm.dataset.directHandlerBound) {
+            catForm.dataset.directHandlerBound = "1";
+            catForm.addEventListener("submit", async function(e) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+
+                const token = getToken();
+                if (!token) {
+                    showAdminBanner("Сессия истекла. Войдите в аккаунт заново.", true);
+                    window.location.href = "/login";
+                    return;
+                }
+
+                const nameInput = document.getElementById("cat_name");
+                const descInput = document.getElementById("cat_description");
+                const imgInput = document.getElementById("cat_image");
+                const fileInput = document.getElementById("cat_image_file");
+                const idInput = document.getElementById("cat_id");
+
+                const nameVal = (nameInput?.value || "").trim();
+                if (nameVal.length < 2) {
+                    showAdminBanner("Введите название категории (минимум 2 символа)", true);
+                    nameInput?.focus();
+                    return;
+                }
+
+                let imageUrl = (imgInput?.value || "").trim() || null;
+                if (!imageUrl && fileInput && fileInput.files && fileInput.files[0]) {
+                    const fd = new FormData();
+                    fd.append("file", fileInput.files[0]);
+                    const upRes = await fetch("/categories/upload-image", {
+                        method: "POST",
+                        headers: { "Authorization": "Bearer " + token },
+                        body: fd
+                    });
+                    const upData = await upRes.json().catch(() => ({}));
+                    if (!upRes.ok) {
+                        showAdminBanner(upData.detail || "Ошибка загрузки фото категории", true);
+                        return;
+                    }
+                    imageUrl = upData.url || upData.image_url || null;
+                }
+
+                const catId = (idInput?.value || "").trim();
+                const payload = {
+                    name: nameVal,
+                    description: (descInput?.value || "").trim() || null,
+                    image: imageUrl
+                };
+
+                if (saveBtn) saveBtn.disabled = true;
+                try {
+                    const url = catId ? `/categories/${catId}` : "/categories/";
+                    const method = catId ? "PUT" : "POST";
+                    const res = await fetch(url, {
+                        method,
+                        headers: {
+                            "Authorization": "Bearer " + token,
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok) {
+                        throw new Error(data.detail || "Не удалось сохранить категорию");
+                    }
+
+                    showAdminBanner(catId ? "Категория успешно обновлена!" : "Категория добавлена в каталог!");
+                    if (typeof window.resetCategoryForm === "function") {
+                        window.resetCategoryForm();
+                    } else {
+                        catForm.reset();
+                        if (idInput) idInput.value = "";
+                    }
+                    if (typeof window.loadCatalogManagement === "function") {
+                        await window.loadCatalogManagement();
+                    }
+                } catch (err) {
+                    showAdminBanner(err.message || "Ошибка при сохранении категории", true);
+                } finally {
+                    if (saveBtn) saveBtn.disabled = false;
+                }
+            }, true);
+        }
+    });
+})();
+
+
+</script>
+{% endblock %}

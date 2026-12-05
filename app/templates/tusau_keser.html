@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+
+{% block title %}Тұсау кесер — PhotoBook{% endblock %}
+
+{% block content %}
+
+<style>
+.tusau-page {
+    background: #f8f6f2;
+    color: #292522;
+    padding-bottom: 70px;
+}
+
+.tusau-hero {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.tusau-hero span {
+    color: #b88b50;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.tusau-hero h1 {
+    font-size: 42px;
+    margin: 18px 0;
+}
+
+.tusau-hero p {
+    color: #777;
+    font-size: 17px;
+}
+
+.tusau-container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px;
+}
+
+.tusau-main {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.tusau-info h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.tusau-info p {
+    line-height: 1.9;
+    color: #666;
+    font-size: 16px;
+}
+
+.tusau-photo {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px #00000015;
+}
+
+.tusau-block {
+    margin-top: 65px;
+}
+
+.tusau-block h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.tusau-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.tusau-card {
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.tusau-card h3 {
+    color: #b88b50;
+    margin-bottom: 12px;
+}
+
+.tusau-card p {
+    color: #777;
+    line-height: 1.8;
+}
+
+.tusau-gallery {
+    margin-top: 70px;
+}
+
+.tusau-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.tusau-gallery-grid img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.tusau-gallery-grid img:hover {
+    transform: translateY(-5px);
+}
+
+.tusau-note {
+    background: #292522;
+    color: white;
+    text-align: center;
+    padding: 40px;
+    border-radius: 15px;
+    margin-top: 65px;
+}
+
+.tusau-note p {
+    color: #ddd;
+    line-height: 1.8;
+}
+
+@media(max-width: 800px) {
+    .tusau-main {
+        grid-template-columns: 1fr;
+    }
+
+    .tusau-photo {
+        height: 350px;
+    }
+
+    .tusau-grid,
+    .tusau-gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tusau-hero h1 {
+        font-size: 30px;
+    }
+}
+</style>
+
+<div class="tusau-page">
+
+    <section class="tusau-hero">
+        <span>PHOTOGRAPHY COLLECTION</span>
+        <h1>Тұсау кесер</h1>
+        <p>Первый шаг ребёнка — важный момент в жизни всей семьи.</p>
+    </section>
+
+    <div class="tusau-container">
+
+        <section class="tusau-main">
+
+            <div class="tusau-info">
+                <h2>Сохраним первые шаги</h2>
+
+                <p>
+                    Тұсау кесер — это красивый казахский традиционный обряд,
+                    посвящённый первым шагам ребёнка. Этот день наполнен
+                    радостью, семейным теплом и пожеланиями счастливого будущего.
+                </p>
+
+                <p>
+                    Во время фотосессии мы сохраняем самые искренние эмоции:
+                    улыбки родителей, моменты обряда, первые шаги малыша
+                    и атмосферу семейного праздника.
+                </p>
+
+                <p>
+                    Каждая фотография станет памятным воспоминанием
+                    о важном событии, которое хочется сохранить на долгие годы.
+                </p>
+            </div>
+
+            <img
+                class="tusau-photo"
+                src="/static/images/categories_tusau/tusau4.jpeg"
+                alt="Фотосессия Тұсау кесер"
+            >
+
+        </section>
+
+        <section class="tusau-block">
+
+            <h2>Как проходит фотосессия?</h2>
+
+            <div class="tusau-grid">
+
+                <div class="tusau-card">
+                    <h3>01. Подготовка</h3>
+                    <p>
+                        Подбираем место, декор, национальные элементы
+                        и красивые детали для фотосъёмки.
+                    </p>
+                </div>
+
+                <div class="tusau-card">
+                    <h3>02. Обряд</h3>
+                    <p>
+                        Фотографируем важные моменты Тұсау кесер:
+                        подготовку, сам обряд и эмоции близких.
+                    </p>
+                </div>
+
+                <div class="tusau-card">
+                    <h3>03. Первые шаги</h3>
+                    <p>
+                        Снимаем первые шаги ребёнка, улыбки,
+                        объятия и радость всей семьи.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="tusau-gallery tusau-block">
+
+            <h2>Моменты праздника</h2>
+
+            <p style="text-align:center; color:#777; margin-bottom:30px;">
+                Красивые кадры, которые сохраняют традиции и эмоции.
+            </p>
+
+            <div class="tusau-gallery-grid">
+
+                <img src="/static/images/categories_tusau/tusau1.jpeg"
+                     alt="Тұсау кесер 1">
+
+                <img src="/static/images/categories_tusau/tusau2.jpeg"
+                     alt="Тұсау кесер 2">
+
+                <img src="/static/images/categories_tusau/tusau3.jpeg"
+                     alt="Тұсау кесер 3">
+
+            </div>
+
+        </section>
+
+        <section class="tusau-note">
+
+            <h2>Почему PhotoBook?</h2>
+
+            <p>
+                Мы уделяем внимание каждому важному моменту:
+                традициям, деталям, эмоциям и атмосфере праздника.
+            </p>
+
+            <p>
+                Используем качественную фототехнику, профессиональные
+                объективы и аккуратную обработку, чтобы фотографии
+                получались чёткими, красивыми и естественными.
+            </p>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}

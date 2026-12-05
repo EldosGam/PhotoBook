@@ -1,0 +1,330 @@
+{% extends "base.html" %}
+
+{% block title %}Модельная фотосессия — PhotoBook{% endblock %}
+
+{% block content %}
+
+<style>
+.model-page {
+    background: #f8f6f2;
+    color: #292522;
+    padding-bottom: 70px;
+}
+
+.model-hero {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.model-hero span {
+    color: #b88b50;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.model-hero h1 {
+    font-size: 42px;
+    margin: 18px 0;
+}
+
+.model-hero p {
+    color: #777;
+    font-size: 17px;
+}
+
+.model-container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Главный блок */
+.model-intro {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 45px;
+    align-items: center;
+    margin-bottom: 65px;
+}
+
+.model-info h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.model-info p {
+    color: #666;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.model-info h3 {
+    margin-top: 28px;
+    color: #b88b50;
+}
+
+.model-main-image {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px #00000015;
+}
+
+/* Галерея */
+.model-gallery {
+    text-align: center;
+    margin-top: 65px;
+}
+
+.model-gallery h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.model-gallery > p {
+    color: #777;
+}
+
+.model-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.model-gallery-grid img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.model-gallery-grid img:hover {
+    transform: translateY(-5px);
+}
+
+/* Образы */
+.model-types {
+    margin-top: 70px;
+    text-align: center;
+}
+
+.model-types h2 {
+    font-size: 30px;
+}
+
+.model-type-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.model-type {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.model-type h3 {
+    color: #b88b50;
+}
+
+.model-type p {
+    color: #777;
+    line-height: 1.7;
+}
+
+/* Нижний блок */
+.model-note {
+    background: #292522;
+    color: white;
+    padding: 45px 30px;
+    text-align: center;
+    margin-top: 70px;
+    border-radius: 18px;
+}
+
+.model-note p {
+    color: #ddd;
+    line-height: 1.8;
+}
+
+/* Адаптация */
+@media(max-width: 750px) {
+    .model-intro {
+        grid-template-columns: 1fr;
+    }
+
+    .model-main-image {
+        height: 350px;
+    }
+
+    .model-gallery-grid,
+    .model-type-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .model-hero h1 {
+        font-size: 30px;
+    }
+}
+</style>
+
+<div class="model-page">
+
+    <section class="model-hero">
+        <span>PHOTOBOOK COLLECTION</span>
+
+        <h1>Модельная фотосессия</h1>
+
+        <p>Стиль, уверенность и индивидуальность в каждом кадре.</p>
+    </section>
+
+    <div class="model-container">
+
+        <!-- Фотограф и описание -->
+        <section class="model-intro">
+
+            <div class="model-info">
+
+                <h2>Создай своё уникальное портфолио</h2>
+
+                <p>
+                    Модельная фотосессия — это возможность раскрыть
+                    свою индивидуальность, показать характер,
+                    стиль и уверенность перед камерой.
+                </p>
+
+                <p>
+                    Фотографии могут использоваться для модельного
+                    портфолио, социальных сетей, рекламы,
+                    кастингов или просто для красивых личных снимков.
+                </p>
+
+                <h3>О фотографе</h3>
+
+                <p>
+                    Фотограф уделяет внимание позированию,
+                    композиции, освещению и деталям образа.
+                    Во время съёмки помогает подобрать позы,
+                    ракурсы и выражение лица, чтобы фотографии
+                    выглядели профессионально и естественно.
+                </p>
+
+                <h3>Как проходит фотосессия?</h3>
+
+                <p>
+                    Сначала обсуждаются стиль, одежда и желаемый результат.
+                    Затем выбирается локация — фотостудия, улица
+                    или другое подходящее место.
+                    Во время съёмки фотограф помогает с позированием
+                    и созданием разных образов.
+                </p>
+
+            </div>
+
+            <img
+                class="model-main-image"
+                src="/static/images/categories_model/model1 (2).jpeg"
+                alt="Модельная фотосессия"
+            >
+
+        </section>
+
+        <!-- Галерея -->
+        <section class="model-gallery">
+
+            <h2>Примеры модельных фотографий</h2>
+
+            <p>
+                Разные стили, образы и настроение.
+            </p>
+
+            <div class="model-gallery-grid">
+
+                <img src="/static/images/categories_model/model2.jpeg"
+                     alt="Модельная фотография">
+
+                <img src="/static/images/categories_model/model3.jpeg"
+                     alt="Fashion фотосессия">
+
+                <img src="/static/images/categories_model/model4.jpeg"
+                     alt="Стильный портрет">
+
+                <img src="/static/images/categories_model/model5.jpeg"
+                     alt="Модельная съёмка">
+
+                <img src="/static/images/categories_model/model6.jpeg"
+                     alt="Фото для портфолио">
+
+                <img src="/static/images/categories_model/model7.jpeg"
+                     alt="Профессиональный образ">
+
+            </div>
+
+        </section>
+
+        <!-- Варианты съёмки -->
+        <section class="model-types">
+
+            <h2>Какие образы можно создать?</h2>
+
+            <div class="model-type-grid">
+
+                <div class="model-type">
+                    <h3>Fashion</h3>
+                    <p>
+                        Стильные образы, современная одежда,
+                        выразительные позы и модные ракурсы.
+                    </p>
+                </div>
+
+                <div class="model-type">
+                    <h3>Street Style</h3>
+                    <p>
+                        Съёмка на улицах города,
+                        естественный свет и повседневный стиль.
+                    </p>
+                </div>
+
+                <div class="model-type">
+                    <h3>Портфолио</h3>
+                    <p>
+                        Разнообразные фотографии для кастингов,
+                        социальных сетей и модельного портфолио.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Заключение -->
+        <section class="model-note">
+
+            <h2>Ваш стиль — ваша история</h2>
+
+            <p>
+                Модельная фотосессия помогает почувствовать себя
+                увереннее, попробовать новые образы и увидеть себя
+                с другой стороны.
+            </p>
+
+            <p>
+                Мы стремимся создавать фотографии с хорошей детализацией,
+                качественным светом, красивой композицией
+                и профессиональной обработкой.
+            </p>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}

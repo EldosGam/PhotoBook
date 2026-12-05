@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация — PhotoBook{% endblock %}
+
+{% block content %}
+<style>
+.auth-section {
+    min-height: 76vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 20px;
+    background: radial-gradient(circle at top left, #efe6d8 0%, #f6f2ec 62%);
+}
+.auth-shell {
+    width: 100%;
+    max-width: 920px;
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    background: #ffffff;
+    border: 1px solid #e5ddd1;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 18px 44px rgba(34, 29, 25, 0.08);
+}
+.auth-visual {
+    position: relative;
+    min-height: 460px;
+    background: #221d19;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+}
+.auth-visual img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.58;
+}
+.auth-visual-overlay {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(transparent, rgba(20, 16, 13, 0.92));
+    padding: 70px 34px 34px;
+}
+.auth-visual-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #f3d2a2;
+    margin-bottom: 10px;
+}
+.auth-visual h2 {
+    font-size: 26px;
+    line-height: 1.25;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+.auth-visual p {
+    color: #dfd6ca;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.auth-card {
+    padding: 40px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #ffffff;
+}
+.auth-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8e612b;
+    background: #faf3e8;
+    border: 1px solid #ead9be;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+.auth-card h1 {
+    font-size: 30px;
+    color: #221d19;
+    margin-bottom: 6px;
+    line-height: 1.2;
+}
+.auth-card > p {
+    color: #6c635b;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.auth-card label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #221d19;
+}
+.auth-card input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ddd4c7;
+    border-radius: 12px;
+    font-size: 14px;
+    background: #faf8f5;
+    color: #221d19;
+}
+.auth-card input:focus {
+    outline: none;
+    border-color: #b58245;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(181, 130, 69, 0.14);
+}
+.password-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.password-wrap input {
+    padding-right: 82px;
+}
+.toggle-pass-btn {
+    position: absolute;
+    right: 8px;
+    background: transparent;
+    border: none;
+    color: #6c635b;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.auth-card button[type="submit"] {
+    margin-top: 6px;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    padding: 14px 24px;
+    border-radius: 999px;
+    background: #221d19;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+}
+.auth-card button[type="submit"]:hover {
+    background: #b58245;
+}
+.auth-text {
+    margin-top: 16px;
+    font-size: 14px;
+    color: #6c635b;
+    text-align: center;
+}
+.auth-text a {
+    color: #8e612b;
+    font-weight: 600;
+    text-decoration: none;
+}
+@media (max-width: 820px) {
+    .auth-shell { grid-template-columns: 1fr; }
+    .auth-visual { min-height: 220px; }
+}
+</style>
+
+
+<section class="auth-section">
+    <div class="auth-shell">
+        <div class="auth-visual">
+            <img src="/static/images/categories/wedding.jpg" alt="Свадебные и семейные съёмки PhotoBook">
+            <div class="auth-visual-overlay">
+                <span class="auth-visual-tag">Новый профиль</span>
+                <h2>Начните свою историю съёмок</h2>
+                <p>Сохраняйте понравившиеся пакеты в корзину, добавляйте заметки по стилю и бронируйте удобное время.</p>
+            </div>
+        </div>
+
+        <div class="auth-card">
+            <span class="auth-badge">Регистрация</span>
+            <h1>Создать аккаунт</h1>
+            <p>Зарегистрируйтесь на PhotoBook для быстрого бронирования съёмок</p>
+
+            <form id="registerForm">
+                <div class="auth-field">
+                    <label for="username">Имя</label>
+                    <input type="text" id="username"
+                           placeholder="Как к вам обращаться"
+                           minlength="2" maxlength="50" required>
+                </div>
+
+                <div class="auth-field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email"
+                           placeholder="name@example.com" required>
+                </div>
+
+                <div class="auth-field">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password"
+                           placeholder="Минимум 6 символов"
+                           minlength="6" maxlength="100" required>
+                </div>
+
+                <button type="submit" class="main-button">
+                    Зарегистрироваться
+                </button>
+            </form>
+
+            <p id="message" class="auth-text"></p>
+
+            <p class="auth-text">
+                Уже есть аккаунт?
+                <a href="/login">Войти</a>
+            </p>
+        </div>
+    </div>
+</section>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("message");
+
+    const userData = {
+        username: document.getElementById("username").value,
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value
+    };
+
+    try {
+        const response = await fetch("/auth/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(userData)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            message.textContent = "Регистрация прошла успешно! Теперь войдите.";
+            message.style.color = "#15803d";
+            document.getElementById("registerForm").reset();
+        } else {
+            message.textContent = result.detail || "Ошибка регистрации";
+            message.style.color = "#dc2626";
+        }
+    } catch (error) {
+        message.textContent = "Не удалось связаться с сервером";
+        message.style.color = "#dc2626";
+    }
+});
+</script>
+
+{% endblock %}

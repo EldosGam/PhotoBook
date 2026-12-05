@@ -1,0 +1,231 @@
+
+{% extends "base.html" %}
+
+{% block title %}Семейная фотосессия — PhotoBook{% endblock %}
+
+{% block content %}
+
+<style>
+.family-page {
+    background: #f8f6f2;
+    color: #292522;
+    padding-bottom: 60px;
+}
+
+.family-hero {
+    text-align: center;
+    padding: 45px 20px 35px;
+}
+
+.family-hero span {
+    color: #b88b50;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.family-hero h1 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.family-hero p {
+    color: #777;
+    font-size: 17px;
+}
+
+.family-container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px;
+}
+
+.family-intro {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.family-info h2 {
+    font-size: 29px;
+    margin-bottom: 20px;
+}
+
+.family-info p {
+    color: #777;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.family-info h3 {
+    color: #b88b50;
+    margin-top: 25px;
+}
+
+.family-image {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px #00000015;
+}
+
+.family-section {
+    margin-top: 65px;
+    text-align: center;
+}
+
+.family-section h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.family-section > p {
+    color: #888;
+    margin-bottom: 30px;
+}
+
+.family-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.family-gallery img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.family-gallery img:hover {
+    transform: translateY(-5px);
+}
+
+.family-note {
+    background: #292522;
+    color: white;
+    padding: 40px;
+    margin-top: 65px;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.family-note p {
+    color: #ddd;
+    line-height: 1.8;
+}
+
+@media(max-width: 750px) {
+    .family-intro {
+        grid-template-columns: 1fr;
+    }
+
+    .family-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .family-hero h1 {
+        font-size: 29px;
+    }
+}
+</style>
+
+<div class="family-page">
+
+    <section class="family-hero">
+        <span>PHOTOBOOK COLLECTION</span>
+        <h1>Семейная фотосессия</h1>
+        <p>Самые дорогие моменты — рядом с близкими людьми.</p>
+    </section>
+
+    <div class="family-container">
+
+        <section class="family-intro">
+
+            <div class="family-info">
+                <h2>История вашей семьи в фотографиях</h2>
+
+                <p>
+                    Семейная фотосессия — это возможность сохранить
+                    искренние улыбки, объятия и счастливые моменты
+                    вместе с самыми близкими людьми.
+                </p>
+
+                <p>
+                    Мы создаём естественные и тёплые фотографии,
+                    на которых каждый член семьи может показать
+                    свои эмоции и индивидуальность.
+                </p>
+
+                <h3>О фотографе</h3>
+
+                <p>
+                    <strong>Александр Волков</strong> — профессиональный
+                    фотограф из Астаны с опытом работы более 7 лет.
+                    Специализируется на семейной и портретной фотографии.
+                </p>
+
+                <p>
+                    Помогает подобрать позы, организовать съёмку
+                    и создать комфортную атмосферу для всей семьи.
+                </p>
+            </div>
+
+            <img
+                class="family-image"
+                src="/static/images/categories_family/family4.jpeg"
+                alt="Семейная фотосессия"
+            >
+
+        </section>
+
+        <section class="family-section">
+            <h2>Примеры семейных фотографий</h2>
+            <p>Тёплые улыбки, искренние эмоции и воспоминания.</p>
+
+            <div class="family-gallery">
+
+                <img src="/static/images/categories_family/family1.jpeg"
+                     alt="Семейная фотография">
+
+                <img src="/static/images/categories_family/family2.jpeg"
+                     alt="Семейный портрет">
+
+                <img src="/static/images/categories_family/family3.jpeg"
+                     alt="Семейная фотосессия">
+
+                <img src="/static/images/categories_family/family5.jpg"
+                     alt="Семейная фотосессия">
+
+                <img src="/static/images/categories_family/family6.jpeg"
+                     alt="Семейная фотосессия">
+
+                <img src="/static/images/categories_family/family7.jpeg"
+                     alt="Семейная фотосессия">
+
+            </div>
+        </section>
+
+        <section class="family-note">
+            <h2>Почему семейная фотосессия особенная?</h2>
+
+            <p>
+                Время проходит, дети растут, меняются поколения,
+                но фотографии помогают сохранить самые важные
+                моменты жизни.
+            </p>
+
+            <p>
+                Профессиональная камера, качественные объективы,
+                правильное освещение и обработка помогают
+                получить красивые и чёткие фотографии.
+            </p>
+        </section>
+
+    </div>
+</div>
+
+{% endblock %}

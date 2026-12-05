@@ -1,0 +1,74 @@
+{
+  "categories": [
+    {
+      "name": "Портретная фотосессия",
+      "base_price": 18000
+    },
+    {
+      "name": "Семейная фотосессия",
+      "base_price": 25000
+    },
+    {
+      "name": "Романтическое свидание",
+      "base_price": 21000
+    },
+    {
+      "name": "Свадебная фотосессия",
+      "base_price": 45000
+    },
+    {
+      "name": "Қыз ұзату / Тұсау кесер",
+      "base_price": 38000
+    },
+    {
+      "name": "тренировка",
+      "base_price": 20000
+    }
+  ],
+  "durations": [
+    {
+      "label": "1 час",
+      "hours": 1,
+      "multiplier": 1.0
+    },
+    {
+      "label": "2 часа",
+      "hours": 1,
+      "multiplier": 1.8
+    },
+    {
+      "label": "3 часа",
+      "hours": 1,
+      "multiplier": 2.6
+    },
+    {
+      "label": "4 часа",
+      "hours": 1,
+      "multiplier": 3.6
+    }
+  ],
+  "locations": [
+    {
+      "name": "Студия",
+      "extra_price": 4000
+    },
+    {
+      "name": "Улица / прогулка",
+      "extra_price": 0
+    },
+    {
+      "name": "Дома / выезд",
+      "extra_price": 3000
+    }
+  ],
+  "delivery_formats": [
+    {
+      "name": "Онлайн-галерея + цветокоррекция",
+      "extra_price": 0
+    },
+    {
+      "name": "Расширенная ретушь + галерея",
+      "extra_price": 7000
+    }
+  ]
+}

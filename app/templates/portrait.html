@@ -1,0 +1,501 @@
+
+{% extends "base.html" %}
+
+{% block title %}Портретная фотосессия — PhotoBook{% endblock %}
+
+{% block content %}
+
+<style>
+.portrait-page {
+    background: #f8f6f2;
+    color: #292522;
+    padding-bottom: 80px;
+}
+
+.portrait-container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 40px 25px;
+}
+
+/* ФОТОГРАФ */
+
+.photographer {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 50px;
+    align-items: center;
+    background: white;
+    padding: 45px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px #00000008;
+}
+
+.photographer-label {
+    color: #b88b50;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.photographer h1 {
+    font-size: 37px;
+    margin: 18px 0;
+}
+
+.photographer h2 {
+    font-size: 17px;
+    color: #b88b50;
+    font-weight: normal;
+}
+
+.photographer p {
+    color: #777;
+    line-height: 1.8;
+}
+
+.photographer-info {
+    margin-top: 25px;
+}
+
+.photographer-info div {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.photographer-info strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.photographer-info span {
+    color: #888;
+    font-size: 14px;
+}
+
+.photographer-image {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* ЗАГОЛОВКИ */
+
+.section-title {
+    text-align: center;
+    margin: 75px 0 35px;
+}
+
+.section-title span {
+    color: #b88b50;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    margin: 13px 0;
+}
+
+.section-title p {
+    color: #888;
+}
+
+/* ОПИСАНИЕ */
+
+.intro {
+    max-width: 850px;
+    margin: 60px auto;
+    text-align: center;
+    line-height: 1.9;
+    color: #777;
+    font-size: 16px;
+}
+
+/* ПРОЦЕСС */
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.process-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000006;
+}
+
+.process-card .number {
+    font-size: 35px;
+    color: #b88b50;
+    font-weight: bold;
+}
+
+.process-card h3 {
+    margin: 15px 0;
+}
+
+.process-card p {
+    color: #888;
+    line-height: 1.7;
+}
+
+/* ВИДЫ ПОРТРЕТОВ */
+
+.types-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.type-card {
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+}
+
+.type-card h3 {
+    color: #b88b50;
+    margin-bottom: 12px;
+}
+
+.type-card p {
+    color: #888;
+    line-height: 1.7;
+}
+
+/* ГАЛЕРЕЯ */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 13px;
+    transition: .4s;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.025);
+}
+
+/* ЗАКЛЮЧЕНИЕ */
+
+.final-note {
+    background: #292522;
+    color: white;
+    padding: 45px;
+    border-radius: 18px;
+    text-align: center;
+    margin-top: 75px;
+}
+
+.final-note h2 {
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+.final-note p {
+    color: #ddd;
+    line-height: 1.9;
+    max-width: 750px;
+    margin: auto;
+}
+
+@media(max-width: 800px) {
+    .photographer {
+        grid-template-columns: 1fr;
+    }
+
+    .photographer-image {
+        max-width: 350px;
+        margin: auto;
+    }
+
+    .process-grid,
+    .types-grid,
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .process-grid,
+    .types-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .photographer {
+        padding: 25px;
+    }
+
+    .photographer h1 {
+        font-size: 29px;
+    }
+
+    .section-title h2 {
+        font-size: 25px;
+    }
+}
+</style>
+
+<div class="portrait-page">
+
+<div class="portrait-container">
+
+    <!-- ФОТОГРАФ В САМОМ ВЕРХУ -->
+
+    <section class="photographer">
+
+        <div>
+
+            <span class="photographer-label">
+                PHOTOGRAPHER PROFILE
+            </span>
+
+            <h1>Дархан Жагипаров</h1>
+
+            <h2>Фотограф и визуальный художник</h2>
+
+            <p>
+                Фотограф из Астаны, Казахстан.
+                Специализируется на портретной,
+                уличной и художественной фотографии.
+            </p>
+
+            <div class="photographer-info">
+
+                <div>
+                    <strong>Опыт работы</strong>
+                    <span>Более 15 лет в фотографии</span>
+                </div>
+
+                <div>
+                    <strong>Специализация</strong>
+                    <span>Портреты, визуальное искусство,
+                    репортажная фотография</span>
+                </div>
+
+                <div>
+                    <strong>Профессиональные навыки</strong>
+                    <span>Работа со светом, композиция,
+                    цветокоррекция и обработка</span>
+                </div>
+
+                <div>
+                    <strong>Город</strong>
+                    <span>Астана, Казахстан</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <img
+            src="/static/images/portrait/darhan.jpeg"
+            alt="Портрет фотографа"
+            class="photographer-image"
+        >
+
+    </section>
+
+    <section class="intro">
+
+        <p>
+            Портретная фотография — это возможность
+            показать свою индивидуальность, характер
+            и настроение через объектив камеры.
+        </p>
+
+        <p>
+            Съёмка может проходить в профессиональной
+            студии, на улице или в интересных городских
+            локациях. Каждый кадр создаётся с вниманием
+            к деталям, освещению и композиции.
+        </p>
+
+    </section>
+
+
+    <!-- КАК ПРОХОДИТ ФОТОСЕССИЯ -->
+
+    <section>
+
+        <div class="section-title">
+            <h2>Как проходит фотосессия?</h2>
+            <p>От подготовки до готовых фотографий</p>
+        </div>
+
+        <div class="process-grid">
+
+            <div class="process-card">
+                <div class="number">01</div>
+                <h3>Подготовка</h3>
+                <p>
+                    Выбираем стиль съёмки, одежду,
+                    подходящий образ и локацию.
+                </p>
+            </div>
+
+            <div class="process-card">
+                <div class="number">02</div>
+                <h3>Фотосъёмка</h3>
+                <p>
+                    Подбираем освещение, позы и ракурсы.
+                    Создаём естественные и красивые кадры.
+                </p>
+            </div>
+
+            <div class="process-card">
+                <div class="number">03</div>
+                <h3>Обработка</h3>
+                <p>
+                    Отбираем лучшие снимки, выполняем
+                    цветокоррекцию и профессиональную обработку.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ВИДЫ ФОТОГРАФИЙ -->
+
+    <section>
+
+        <div class="section-title">
+            <span>PHOTO STYLES</span>
+            <h2>Какие фотографии можно получить?</h2>
+        </div>
+
+        <div class="types-grid">
+
+            <div class="type-card">
+                <h3>Студийный портрет</h3>
+                <p>
+                    Элегантные фотографии с профессиональным
+                    освещением и красивым фоном.
+                </p>
+            </div>
+
+            <div class="type-card">
+                <h3>Fashion-портрет</h3>
+                <p>
+                    Стильные кадры с интересной одеждой,
+                    образами и выразительными позами.
+                </p>
+            </div>
+
+            <div class="type-card">
+                <h3>Уличный портрет</h3>
+                <p>
+                    Живые фотографии на фоне архитектуры,
+                    городских улиц и природы.
+                </p>
+            </div>
+
+            <div class="type-card">
+                <h3>Деловой портрет</h3>
+                <p>
+                    Строгие и аккуратные фотографии
+                    для работы, резюме и социальных сетей.
+                </p>
+            </div>
+
+            <div class="type-card">
+                <h3>Художественный портрет</h3>
+                <p>
+                    Атмосферные снимки с интересной
+                    игрой света, теней и цвета.
+                </p>
+            </div>
+
+            <div class="type-card">
+                <h3>Lifestyle-портрет</h3>
+                <p>
+                    Естественные фотографии,
+                    которые передают характер и эмоции.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ГАЛЕРЕЯ ИЗ 9 ФОТОГРАФИЙ ВНИЗУ -->
+
+    <section>
+
+        <div class="section-title">
+            <span>PHOTO GALLERY</span>
+            <h2>Примеры портретных работ</h2>
+            <p>
+                Разные образы, эмоции и стили фотографии.
+            </p>
+        </div>
+
+        <div class="gallery-grid">
+
+            <img src="/static/images/portrait/portrait2.jpeg"
+                 alt="Портрет 1">
+
+            <img src="/static/images/portrait/portrait3.jpeg"
+                 alt="Портрет 2">
+
+            <img src="/static/images/portrait/portrait10.jpeg"
+                 alt="Портрет 3">
+
+            <img src="/static/images/portrait/portrait5.jpeg"
+                 alt="Портрет 4">
+
+            <img src="/static/images/portrait/portrait6.jpeg"
+                 alt="Портрет 5">
+
+            <img src="/static/images/portrait/portrait7.jpeg"
+                 alt="Портрет 6">
+
+            <img src="/static/images/portrait/portrait15.jpeg"
+                 alt="Портрет 7">
+
+            <img src="/static/images/portrait/portrait16.jpeg"
+                 alt="Портрет 8">
+
+            <img src="/static/images/portrait/portrait17.jpeg"
+                 alt="Портрет 9">
+
+        </div>
+
+    </section>
+
+
+    <!-- ЗАКЛЮЧЕНИЕ -->
+
+    <section class="final-note">
+
+        <h2>Каждый портрет рассказывает историю</h2>
+
+        <p>
+            Хорошая фотография — это не просто красивое
+            изображение. Это эмоции, характер, настроение
+            и моменты, которые хочется сохранить.
+            Именно поэтому мы уделяем внимание каждой детали
+            и стремимся создавать фотографии с индивидуальным стилем.
+        </p>
+
+    </section>
+
+</div>
+</div>
+
+{% endblock %}

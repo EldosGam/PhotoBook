@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+
+{% block title %}Кыз узату — PhotoBook{% endblock %}
+
+{% block content %}
+
+<style>
+.uzatu-page {
+    background: #f8f6f2;
+    color: #292522;
+    padding-bottom: 70px;
+}
+
+.uzatu-hero {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.uzatu-label {
+    color: #b88b50;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.uzatu-hero h1 {
+    font-size: 42px;
+    margin: 18px 0;
+}
+
+.uzatu-hero p {
+    color: #777;
+    font-size: 17px;
+}
+
+.uzatu-container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px;
+}
+
+.uzatu-intro {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.uzatu-info h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.uzatu-info p {
+    color: #666;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.uzatu-info h3 {
+    color: #b88b50;
+    margin-top: 28px;
+}
+
+.uzatu-main-image {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.12);
+}
+
+.uzatu-section {
+    margin-top: 65px;
+    text-align: center;
+}
+
+.uzatu-section h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.uzatu-section > p {
+    color: #777;
+}
+
+.uzatu-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.uzatu-gallery img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.uzatu-gallery img:hover {
+    transform: translateY(-6px);
+}
+
+.uzatu-types {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.uzatu-card {
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.05);
+}
+
+.uzatu-card h3 {
+    color: #b88b50;
+}
+
+.uzatu-card p {
+    color: #777;
+    line-height: 1.8;
+}
+
+.uzatu-note {
+    margin-top: 65px;
+    background: #292522;
+    color: white;
+    padding: 45px 30px;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.uzatu-note p {
+    color: #ddd;
+    line-height: 1.9;
+}
+
+@media(max-width: 800px) {
+    .uzatu-intro {
+        grid-template-columns: 1fr;
+    }
+
+    .uzatu-main-image {
+        height: 350px;
+    }
+
+    .uzatu-gallery,
+    .uzatu-types {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .uzatu-hero h1 {
+        font-size: 30px;
+    }
+
+    .uzatu-gallery,
+    .uzatu-types {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<div class="uzatu-page">
+
+    <section class="uzatu-hero">
+        <span class="uzatu-label">PHOTOBOOK COLLECTION</span>
+
+        <h1>Кыз узату</h1>
+
+        <p>Красивое прощание с родным домом и начало новой истории.</p>
+    </section>
+
+    <div class="uzatu-container">
+
+        <section class="uzatu-intro">
+
+            <div class="uzatu-info">
+
+                <h2>Сохраним важный день</h2>
+
+                <p>
+                    Кыз узату — это особенный казахский праздник,
+                    наполненный традициями, теплом семьи, радостью
+                    и трогательными моментами.
+                </p>
+
+                <p>
+                    Фотосессия помогает сохранить атмосферу этого дня:
+                    улыбки близких, красивые наряды, национальные
+                    украшения, эмоции родителей и незабываемые моменты
+                    невесты.
+                </p>
+
+                <h3>Как проходит фотосессия?</h3>
+
+                <p>
+                    Фотограф старается запечатлеть самые важные моменты
+                    праздника, делает красивые портреты невесты,
+                    семейные фотографии и живые кадры с гостями.
+                </p>
+
+                <h3>Что вы получите?</h3>
+
+                <p>
+                    Красивые портреты, фотографии с родными,
+                    кадры в национальном стиле, фотографии
+                    праздничного оформления и эмоциональные моменты,
+                    которые останутся в памяти на долгие годы.
+                </p>
+
+            </div>
+
+            <img
+                class="uzatu-main-image"
+                src="/static/images/categories_kyz_uzatu/kyz_uzatu4.jpeg"
+                alt="Фотосессия Кыз узату"
+            >
+
+        </section>
+
+        <section class="uzatu-section">
+
+            <h2>Примеры фотосессии</h2>
+
+            <p>
+                Традиции, красота и эмоции в каждом кадре.
+            </p>
+
+            <div class="uzatu-gallery">
+
+                <img src="/static/images/categories_kyz_uzatu/kyz_uzatu1.jpeg"
+                     alt="Невеста в национальном стиле">
+
+                <img src="/static/images/categories_kyz_uzatu/kyz_uzatu2.jpeg"
+                     alt="Фотография Кыз узату">
+
+                <img src="/static/images/categories_kyz_uzatu/kyz_uzatu3.jpeg"
+                     alt="Национальный образ невесты">
+
+            </div>
+
+        </section>
+
+        <section class="uzatu-section">
+
+            <h2>Что можно запечатлеть?</h2>
+
+            <div class="uzatu-types">
+
+                <div class="uzatu-card">
+                    <h3>Портреты невесты</h3>
+                    <p>
+                        Красивые индивидуальные фотографии
+                        в национальном или праздничном образе.
+                    </p>
+                </div>
+
+                <div class="uzatu-card">
+                    <h3>Семейные моменты</h3>
+                    <p>
+                        Фотографии с родителями, родственниками
+                        и близкими людьми.
+                    </p>
+                </div>
+
+                <div class="uzatu-card">
+                    <h3>Традиции и эмоции</h3>
+                    <p>
+                        Важные обряды, улыбки, слёзы радости
+                        и атмосфера праздника.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="uzatu-note">
+
+            <h2>PhotoBook — память о важных моментах</h2>
+
+            <p>
+                Кыз узату бывает только один раз.
+                Мы хотим сохранить красоту этого дня,
+                семейные традиции и эмоции, чтобы вы могли
+                возвращаться к этим воспоминаниям снова и снова.
+            </p>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}

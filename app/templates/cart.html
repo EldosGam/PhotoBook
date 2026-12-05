@@ -1,0 +1,316 @@
+{% extends "base.html" %}
+{% block title %}Корзина — PhotoBook{% endblock %}
+{% block content %}
+<style>
+.cart-page {
+    max-width: 980px;
+    margin: 44px auto;
+    padding: 0 20px 60px;
+}
+.cart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.cart-head h1 {
+    font-size: 36px;
+    color: #231f1c;
+}
+.cart-summary-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+}
+.summary-pill {
+    background: #fff;
+    border: 1px solid #e6dfd5;
+    border-radius: 16px;
+    padding: 16px 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.03);
+}
+.summary-pill span {
+    display: block;
+    font-size: 12px;
+    color: #6f675f;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+.summary-pill strong {
+    font-size: 22px;
+    color: #231f1c;
+}
+.cart-item-card {
+    background: #fff;
+    border: 1px solid #e6dfd5;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.04);
+}
+.cart-item-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.comment-box {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #e6dfd5;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.comment-box input {
+    flex: 1;
+    min-width: 220px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #ddd5c9;
+    font-size: 14px;
+    background: #faf8f5;
+}
+.btn-soft {
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid #dfd7cb;
+    background: #f7f4ef;
+    color: #231f1c;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-soft:hover {
+    background: #efe9e0;
+}
+.btn-danger {
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: none;
+    background: #dc2626;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+.preset-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+.preset-tag {
+    font-size: 12px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid #e2d8c8;
+    background: #faf7f2;
+    color: #6f5638;
+    cursor: pointer;
+}
+.preset-tag:hover {
+    background: #efe5d5;
+}
+@media(max-width: 720px) {
+    .cart-summary-bar { grid-template-columns: 1fr; }
+}
+</style>
+
+<section class="cart-page">
+    <div class="cart-head">
+        <div>
+            <h1>Моя корзина</h1>
+            <p style="color: #6f675f;">Настройте количество, добавьте комментарий к каждому пакету и оформите съёмку.</p>
+        </div>
+        <button type="button" id="clearCartBtn" class="btn-soft" style="display:none;" onclick="clearAllCart()">Очистить корзину</button>
+    </div>
+
+    <div id="cartSummaryBar" class="cart-summary-bar" style="display:none;">
+        <div class="summary-pill">
+            <span>Позиций в заказе</span>
+            <strong id="sumItemsCount">0</strong>
+        </div>
+        <div class="summary-pill">
+            <span>Примерное время</span>
+            <strong id="sumHours">0 ч.</strong>
+        </div>
+        <div class="summary-pill">
+            <span>Итого к оплате</span>
+            <strong id="sumTotalPrice" style="color:#8f632e;">0 ₸</strong>
+        </div>
+    </div>
+
+    <div id="cartMessage" style="margin-bottom: 16px; color: #8f632e; font-weight: 600;"></div>
+    <div id="cartContainer"><p>Загрузка корзины...</p></div>
+
+    <div id="checkoutBox" style="display: none; margin-top: 28px; background: #fff; border: 1px solid #e6dfd5; padding: 26px; border-radius: 20px; box-shadow: 0 10px 28px rgba(0,0,0,.05);">
+        <h3>Оформление заявки на съёмку</h3>
+        <form id="checkoutForm" style="display: grid; gap: 14px; margin-top: 16px;">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+                <div>
+                    <label style="display:block; font-weight:600; margin-bottom:6px;">Дата и время съёмки *</label>
+                    <input type="datetime-local" id="sessionDatetime" required style="width:100%; padding: 11px; border: 1px solid #ddd5c9; border-radius: 10px;">
+                </div>
+                <div>
+                    <label style="display:block; font-weight:600; margin-bottom:6px;">Город *</label>
+                    <input type="text" id="cityInput" value="Кокшетау" required style="width:100%; padding: 11px; border: 1px solid #ddd5c9; border-radius: 10px;">
+                </div>
+            </div>
+            <div>
+                <label style="display:block; font-weight:600; margin-bottom:6px;">Локация / студия / адрес *</label>
+                <input type="text" id="addressInput" placeholder="Например: фотостудия Loft или набережная" required style="width:100%; padding: 11px; border: 1px solid #ddd5c9; border-radius: 10px;">
+            </div>
+            <div>
+                <label style="display:block; font-weight:600; margin-bottom:6px;">Общий комментарий к заявке</label>
+                <textarea id="commentInput" rows="2" placeholder="Дополнительные пожелания фотографу..." style="width:100%; padding: 11px; border: 1px solid #ddd5c9; border-radius: 10px;"></textarea>
+                <div class="preset-tags">
+                    <button type="button" class="preset-tag" onclick="appendOrderNote('Нужен помощь с подбором образов')">+ Подбор образов</button>
+                    <button type="button" class="preset-tag" onclick="appendOrderNote('Срочная цветокоррекция')">+ Срочная обработка</button>
+                    <button type="button" class="preset-tag" onclick="appendOrderNote('Съёмка на улице при дневном свете')">+ Дневной свет</button>
+                </div>
+            </div>
+            <button type="submit" class="main-button" style="border: none; cursor: pointer; justify-self: start;">Подтвердить и отправить заявку →</button>
+        </form>
+    </div>
+</section>
+
+<script>
+const token = localStorage.getItem("access_token");
+const cartContainer = document.getElementById("cartContainer");
+const cartMessage = document.getElementById("cartMessage");
+const checkoutBox = document.getElementById("checkoutBox");
+const summaryBar = document.getElementById("cartSummaryBar");
+const clearCartBtn = document.getElementById("clearCartBtn");
+if (!token) { window.location.href = "/login"; }
+
+function appendOrderNote(note) {
+    const ta = document.getElementById("commentInput");
+    ta.value = ta.value ? (ta.value + ". " + note) : note;
+}
+
+async function loadCart() {
+    const res = await fetch("/cart/", { headers: { "Authorization": "Bearer " + token } });
+    if (res.status === 401) { localStorage.removeItem("access_token"); window.location.href = "/login"; return; }
+    const data = await res.json();
+    window.refreshCartBadge();
+
+    if (!data.items || data.items.length === 0) {
+        checkoutBox.style.display = "none";
+        summaryBar.style.display = "none";
+        clearCartBtn.style.display = "none";
+        cartContainer.innerHTML = `<div style="background:#fff; padding:32px; border-radius:18px; border:1px solid #e6dfd5; text-align:center;">
+            <p style="font-size:16px; margin-bottom:14px;">В корзине пока пусто — выберите пакет в каталоге.</p>
+            <a href="/catalog" class="main-button">Перейти в каталог</a>
+        </div>`;
+        return;
+    }
+
+    checkoutBox.style.display = "block";
+    summaryBar.style.display = "grid";
+    clearCartBtn.style.display = "inline-block";
+
+    document.getElementById("sumItemsCount").textContent = String(data.items_count || 0);
+    document.getElementById("sumHours").textContent = (data.total_hours || 0) + " ч.";
+    document.getElementById("sumTotalPrice").textContent = Number(data.total_price || 0).toLocaleString("ru-RU") + " ₸";
+
+    let html = "";
+    data.items.forEach(item => {
+        const srv = item.service || {};
+        const title = srv.title || ("Услуга #" + item.service_id);
+        const price = Number(srv.price || 0);
+        const sum = price * item.quantity;
+        const safeComment = (item.comment || "").replace(/"/g, "&quot;");
+        html += `<div class="cart-item-card">
+            <div class="cart-item-main">
+                <div>
+                    <h3 style="font-size:19px;">${title}</h3>
+                    <p style="color:#6f675f; font-size:14px;">${price.toLocaleString("ru-RU")} ₸ за единицу · ${srv.duration || 1} ч.</p>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                    <label style="font-size:13px; color:#6f675f;">Кол-во:</label>
+                    <input type="number" min="1" value="${item.quantity}" onchange="updateQty(${item.id}, this.value)" style="width:72px; padding:8px; border:1px solid #ddd5c9; border-radius:10px; text-align:center;">
+                    <strong style="min-width:95px; text-align:right; font-size:17px;">${sum.toLocaleString("ru-RU")} ₸</strong>
+                    <button type="button" class="btn-danger" onclick="deleteItem(${item.id})">Удалить</button>
+                </div>
+            </div>
+            <div class="comment-box">
+                <input type="text" id="itemComment-${item.id}" value="${safeComment}" placeholder="Комментарий к этому пакету (референсы, фон, макияж)...">
+                <button type="button" class="btn-soft" onclick="saveItemComment(${item.id})">Сохранить комментарий</button>
+            </div>
+        </div>`;
+    });
+    cartContainer.innerHTML = html;
+}
+
+async function updateQty(itemId, qty) {
+    const quantity = Math.max(1, parseInt(qty, 10) || 1);
+    await fetch(`/cart/items/${itemId}`, {
+        method: "PUT",
+        headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify({ quantity })
+    });
+    window.showToast("Количество обновлено");
+    loadCart();
+}
+
+async function saveItemComment(itemId) {
+    const comment = document.getElementById("itemComment-" + itemId).value.trim();
+    const res = await fetch(`/cart/items/${itemId}`, {
+        method: "PUT",
+        headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify({ comment })
+    });
+    if (res.ok) {
+        window.showToast("Комментарий сохранён ✓");
+        loadCart();
+    }
+}
+
+async function deleteItem(itemId) {
+    await fetch(`/cart/items/${itemId}`, {
+        method: "DELETE",
+        headers: { "Authorization": "Bearer " + token }
+    });
+    window.showToast("Позиция удалена из корзины");
+    loadCart();
+}
+
+async function clearAllCart() {
+    await fetch("/cart/", {
+        method: "DELETE",
+        headers: { "Authorization": "Bearer " + token }
+    });
+    window.showToast("Корзина очищена");
+    loadCart();
+}
+
+document.getElementById("checkoutForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const payload = {
+        session_datetime: document.getElementById("sessionDatetime").value,
+        city: document.getElementById("cityInput").value,
+        address: document.getElementById("addressInput").value,
+        comment: document.getElementById("commentInput").value
+    };
+    const res = await fetch("/orders/", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+    });
+    const result = await res.json();
+    if (res.ok) {
+        cartMessage.textContent = "Заявка успешно оформлена! Переходим в «Мои бронирования»...";
+        window.refreshCartBadge();
+        setTimeout(() => { window.location.href = "/my-bookings"; }, 900);
+    } else {
+        cartMessage.textContent = result.detail || "Ошибка при оформлении заявки";
+    }
+});
+
+loadCart();
+</script>
+{% endblock %}

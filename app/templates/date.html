@@ -1,0 +1,354 @@
+{% extends "base.html" %}
+
+{% block title %}Романтическое свидание — PhotoBook{% endblock %}
+
+{% block content %}
+
+<style>
+.date-page {
+    background: #f8f6f2;
+    color: #292522;
+    padding-bottom: 70px;
+}
+
+.date-hero {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.date-hero span {
+    color: #b88b50;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.date-hero h1 {
+    font-size: 42px;
+    margin: 18px 0;
+}
+
+.date-hero p {
+    color: #777;
+    font-size: 17px;
+}
+
+.date-container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px;
+}
+
+.date-intro {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 45px;
+    align-items: center;
+    background: white;
+    padding: 40px;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px #00000008;
+}
+
+.date-info h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.date-info p {
+    color: #777;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.date-info h3 {
+    margin-top: 30px;
+    color: #b88b50;
+}
+
+.date-photo img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.date-section {
+    margin-top: 70px;
+    text-align: center;
+}
+
+.date-section h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.date-section > p {
+    color: #777;
+    line-height: 1.8;
+}
+
+.date-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.date-gallery img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.date-gallery img:hover {
+    transform: translateY(-5px);
+}
+
+.date-types {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.date-type {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.date-type h3 {
+    color: #b88b50;
+}
+
+.date-type p {
+    color: #777;
+    line-height: 1.7;
+}
+
+.date-note {
+    margin-top: 70px;
+    background: #292522;
+    color: white;
+    text-align: center;
+    padding: 45px 30px;
+    border-radius: 18px;
+}
+
+.date-note h2 {
+    margin-bottom: 20px;
+}
+
+.date-note p {
+    color: #ddd;
+    line-height: 1.8;
+    max-width: 850px;
+    margin: auto;
+}
+
+@media(max-width: 800px) {
+    .date-intro {
+        grid-template-columns: 1fr;
+    }
+
+    .date-gallery,
+    .date-types {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .date-hero h1 {
+        font-size: 30px;
+    }
+
+    .date-intro {
+        padding: 25px;
+    }
+
+    .date-photo img {
+        height: 280px;
+    }
+
+    .date-gallery,
+    .date-types {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<div class="date-page">
+
+    <section class="date-hero">
+        <span>PHOTOBOOK COLLECTION</span>
+        <h1>Романтическое свидание</h1>
+        <p>Красивые моменты вдвоём, которые хочется сохранить навсегда.</p>
+    </section>
+
+    <div class="date-container">
+
+        <!-- ИНФОРМАЦИЯ -->
+        <section class="date-intro">
+
+            <div class="date-info">
+
+                <h2>История вашей любви</h2>
+
+                <p>
+                    Романтическая фотосессия — это возможность сохранить
+                    самые тёплые моменты отношений. Искренние улыбки,
+                    объятия, взгляды и эмоции превращаются в фотографии,
+                    которые напоминают о вашей истории.
+                </p>
+
+                <h3>О фотографе</h3>
+
+                <p>
+                    <strong>Александр Миронов</strong> — фотограф,
+                    специализирующийся на романтических и парных съёмках.
+                    Он уделяет внимание естественным эмоциям,
+                    композиции, освещению и атмосфере каждого кадра.
+                </p>
+
+                <p>
+                    Во время фотосессии фотограф помогает выбрать позы,
+                    подходящую локацию и создаёт комфортную атмосферу,
+                    чтобы фотографии выглядели естественно и красиво.
+                </p>
+
+                <h3>Как проходит фотосессия?</h3>
+
+                <p>
+                    Съёмка проходит в парке, на улицах города,
+                    возле красивых зданий, в уютном кафе или
+                    в другом месте, которое имеет значение для пары.
+                </p>
+
+            </div>
+
+            <div class="date-photo">
+                <img
+                    src="/static/images/categories_date/data1.jpeg"
+                    alt="Романтическая фотосессия пары">
+            </div>
+
+        </section>
+
+        <!-- ГАЛЕРЕЯ -->
+        <section class="date-section">
+
+            <h2>Моменты любви</h2>
+
+            <p>
+                Нежные взгляды, искренние улыбки и объятия,
+                которые становятся красивыми воспоминаниями.
+            </p>
+
+            <div class="date-gallery">
+
+                <img src="/static/images/categories_date/data2.jpeg"
+                     alt="Романтическая прогулка">
+
+                <img src="/static/images/categories_date/data3.jpeg"
+                     alt="Влюблённая пара">
+
+                <img src="/static/images/categories_date/data4.jpeg"
+                     alt="Романтический момент">
+
+                <img src="/static/images/categories_date/data5.jpeg"
+                     alt="Романтический момент">
+
+                <img src="/static/images/categories_date/data6.jpeg"
+                     alt="Романтический момент">
+
+                <img src="/static/images/categories_date/data7.jpeg"
+                     alt="Романтический момент">
+
+            </div>
+
+        </section>
+
+        <!-- ВИДЫ СЪЁКИ -->
+        <section class="date-section">
+
+            <h2>Как можно провести фотосессию?</h2>
+
+            <div class="date-types">
+
+                <div class="date-type">
+                    <h3>🌅 На закате</h3>
+                    <p>
+                        Мягкий золотой свет, красивые пейзажи
+                        и романтическая атмосфера.
+                    </p>
+                </div>
+
+                <div class="date-type">
+                    <h3>🌿 Прогулка в парке</h3>
+                    <p>
+                        Естественные фотографии во время прогулки,
+                        разговоров, улыбок и объятий.
+                    </p>
+                </div>
+
+                <div class="date-type">
+                    <h3>☕ В уютном кафе</h3>
+                    <p>
+                        Атмосферные кадры за чашкой кофе,
+                        во время разговора и совместного отдыха.
+                    </p>
+                </div>
+
+                <div class="date-type">
+                    <h3>🌃 Вечерний город</h3>
+                    <p>
+                        Красивые огни улиц, вечерняя атмосфера
+                        и необычные романтические кадры.
+                    </p>
+                </div>
+
+                <div class="date-type">
+                    <h3>🎞️ В стиле кино</h3>
+                    <p>
+                        Фотографии с кинематографической обработкой,
+                        интересными композициями и настроением.
+                    </p>
+                </div>
+
+                <div class="date-type">
+                    <h3>❤️ Ваша история</h3>
+                    <p>
+                        Съёмка в особенном месте, которое связано
+                        с вашей первой встречей или важным событием.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ПОЧЕМУ PHOTOBOOK -->
+        <section class="date-note">
+
+            <h2>Почему PhotoBook?</h2>
+
+            <p>
+                Мы используем качественную фототехнику, хорошую оптику
+                и профессиональный подход к съёмке. Особое внимание
+                уделяется освещению, композиции, цветам и обработке.
+                Наша задача — не просто сделать фотографии,
+                а сохранить настоящие эмоции, чувства и моменты,
+                которые останутся с вами на долгие годы.
+            </p>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}
